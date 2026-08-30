@@ -621,6 +621,15 @@ const weapons = new Map<WeaponType, WeaponStats>([
             traits: ["Light AT"]
         }
     ]}],
+    ["Helios defence missiles", {arc: "Front", weaponStatsAtRange: [
+        {minRange: 0, maxRange: 25, dice: 2, hit: 4, 
+            infAndCav: {modifier: 0, wounds: 1},
+            walker: {modifier: -2, wounds: 1},
+            vShvKT: {modifier: -2, wounds: 1},
+            ionShield: {modifier: -1, wounds: 1},
+            traits: ["Anti-tank", "Skyfire", "Tracking"], voidShields: 1
+        },
+    ]}],
     ["Hellhammer cannon", {arc: "Front", weaponStatsAtRange: [
         {minRange: 0, maxRange: 14, dice: 1, hit: 4, 
             infAndCav: {modifier: -3, wounds: 1},
@@ -857,6 +866,15 @@ const weapons = new Map<WeaponType, WeaponStats>([
             ionShield: {modifier: 0, wounds: 1},
             traits: ["Light AT", "Ignores Cover"]
         }
+    ]}],
+    ["Ironstorm missile pod", {arc: "Front", weaponStatsAtRange: [
+        {minRange: 0, maxRange: 25, dice: 3, hit: 4, 
+            infAndCav: {modifier: -1, wounds: 1},
+            walker: {modifier: -1, wounds: 1},
+            vShvKT: {modifier: 0, wounds: 1},
+            ionShield: {modifier: 0, wounds: 1},
+            traits: ["Light AT"], voidShields: 0
+        },
     ]}],
     ["Irradiation engine", {arc: "Front", weaponStatsAtRange: [
         {minRange: 0, maxRange: 10, dice: 3, hit: 4, 
@@ -1956,8 +1974,8 @@ const weapons = new Map<WeaponType, WeaponStats>([
         {minRange: 0, maxRange: 35, dice: 1, hit: 2, 
             infAndCav: {modifier: -2, wounds: 1},
             walker: {modifier: -2, wounds: 1},
-            vShvKT: {modifier: -2, wounds: 2},
-            ionShield: {modifier: -1, wounds: 2},
+            vShvKT: {modifier: -2, wounds: 1},
+            ionShield: {modifier: -1, wounds: 1},
             traits: ["Skyfire"], voidShields: 1
         },
     ]}],

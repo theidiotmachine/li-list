@@ -60,6 +60,7 @@ export type WeaponType =
     "Hekaton siege claw" |
     "Heavy stubber" |
     "Heavy stubber tail gun" |
+    "Helios defence missiles" |
     "Hellfire plasma cannonade" |
     "Hellhammer cannon" |
     "Hellstrike missiles" |
@@ -86,6 +87,7 @@ export type WeaponType =
     "Inversion beamer" |
     "Ion gauntlet shield" |
     "Irad-scourer" |
+    "Ironstorm missile pod" |
     "Irradiation engine" |
     "Karacnos mortar battery" |
     "Kheres assault cannon" |

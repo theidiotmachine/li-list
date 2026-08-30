@@ -1487,7 +1487,7 @@ const detachmentConfigurationForDetachmentName: Map<DetachmentName, DetachmentCo
         ], 
             possibleModelGroupQuantities: [
                 {num: 1, points: 30}, {num: 2, points: 30+30}, {num: 3, points: 30+55},
-                {num: 4, points: 30+80}, {num: 5, points: 30+80+30}, {num: 6, points: 30+80+55}
+                {num: 4, points: 30+80},
         ]}
     ]}],
     ["Legion Falchion Squadron", {minModels: 1, maxModels: 4, modelGroupShapes: [
