@@ -312,6 +312,16 @@ const questorisFamiliaDetachmentNamesForSlot = new Map<FormationSlot, Detachment
         {detachmentName: "Cerastus Knight Banner"},
         {detachmentName: "Cerastus Knight Atrapos Banner"},
     ]],
+    ["Knight", [ 
+        {detachmentName: "Acastus Knight Asterius Banner"},
+        {detachmentName: "Acastus Knight Porphyrion Banner"},
+        {detachmentName: "Cerastus Knight Banner"},
+        {detachmentName: "Cerastus Knight Atrapos Banner"},
+        {detachmentName: "Knight Armiger Banner"},
+        {detachmentName: "Questoris Knight Banner"},
+        {detachmentName: "Questoris Mechanicum Knight Banner"},
+        {detachmentName: "Mechanicum Moirax Knight Banner"},
+    ]],
     ["Knight Household Aegis Cohorts Bastion", [
         {detachmentName: "Thanatar Siege-automata Maniple"},
     ]],
