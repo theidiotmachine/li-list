@@ -1,3 +1,4 @@
+import { deriveStats, RawStats } from "./unitRules.ts";
 import { AuxiliaDetachmentName, AuxiliaFormationName, AuxiliaModelName } from "./auxiliaTypes.ts";
 import { getMechanicumDetachmentConfigurationForDetachmentName } from "./mechanicumList.ts";
 import { MechanicumDetachmentName } from "./mechanicumTypes.ts";
@@ -1201,12 +1202,12 @@ export function getAuxiliaDetachmentConfigurationForDetachmentName(detachmentNam
         ?? {modelGroupShapes: []}
 }
 
-const statsForModelType = new Map<AuxiliaModelName, Stats>([
+const statsForModelType = new Map<AuxiliaModelName, RawStats>([
     ["Aethon Heavy Sentinel", {
         detachmentType: "Walker", scale: 2, move: 7, saves: [
             {saveType: "Armour", save: 4, arc: "All"},
         ],
-        caf: 0, morale: 4, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 0, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name:"", possibleModelLoadouts: [
             {loadout: "", weaponTypes: ["Multi-laser", "Sentinel missile launcher"]}
         ]}],
@@ -1214,10 +1215,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Auxilia Baneblade", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 7, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 4, morale: 4, wounds: 3, tacticalStrength: 2,
+        caf: 4, morale: 4, wounds: 3,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -1245,7 +1245,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
             {saveType: "Armour", save: 6, arc: "All"},
             {saveType: "Invuln", save: 6, arc: "All"},
         ],
-        caf: 3, morale: 2, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 3, morale: 2, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Archeotech pistols", "Volkite chargers"]}
@@ -1255,10 +1255,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Auxilia Hellhammer", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 7, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 4, morale: 4, wounds: 3, tacticalStrength: 2,
+        caf: 4, morale: 4, wounds: 3,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -1284,7 +1283,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 4, saves:[
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 0, morale: 4, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 0, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name: "Primary", possibleModelLoadouts:[
             {loadout: "Laser destroyer array"},
             {loadout: "Quad launcher"},
@@ -1296,7 +1295,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 0, saves:[
             {saveType: "Armour", save: 5, arc: "All"},
         ],
-        caf: -3, wounds: 1, tacticalStrength: 0, voidShields: 0,
+        caf: -3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name: "Primary", possibleModelLoadouts:[
             {loadout: "Tarantula lascannon battery"},
             {loadout: "Hyperios air-defence missile launcher"},
@@ -1307,7 +1306,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 0, morale: 4, wounds: 1, tacticalStrength: 7, voidShields: 0,
+        caf: 0, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name: "", possibleModelLoadouts: [{
             loadout: "", weaponTypes: ["Auxilia lasrifles"]
         }]}],
@@ -1317,7 +1316,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 0, morale: 4, wounds: 1, tacticalStrength: 7, voidShields: 0,
+        caf: 0, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name: "", possibleModelLoadouts: [{
             loadout: "", weaponTypes: ["Flamers"]
         }]}],
@@ -1325,10 +1324,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Avenger Strike Fighter", {
         detachmentType: "Vehicle", scale: 2, move: 28, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"}, {saveType: "Armour", save: 5, arc: "Rear"},
+            {saveType: "Armour", save: 4, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Avenger bolt cannon", "Heavy stubber tail gun"]}, 
@@ -1345,10 +1344,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Arvus Lighter", {
         detachmentType: "Vehicle", scale: 2, move: 25, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"}, {saveType: "Armour", save: 5, arc: "Rear"},
+            {saveType: "Armour", save: 4, arc: "Front"},
             {saveType: "Jink", save: 6, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [],
         unitTraits: ["Flyer", "Hover", "Transport (2)"]
     }],
@@ -1356,7 +1355,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 3, morale: 4, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 3, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name: "", possibleModelLoadouts: [{
             loadout: "", weaponTypes: ["Charonite claws"]
         }]}],
@@ -1364,10 +1363,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Cyclops", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
-            {saveType: "Armour", save: 5, arc: "Front"},
-            {saveType: "Armour", save: 6, arc: "Rear"},
+            {saveType: "Armour", save: 5, arc: "Front"}
         ],
-        caf: -8, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: -8, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Charge", possibleModelLoadouts: [
                 {loadout: "Demolition charge"},
@@ -1378,10 +1376,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Dracosan", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Hull Mounted twin lascannon", unitTraits: ["Large Transport (4)"]},
@@ -1396,10 +1393,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Leman Russ Annihilator", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Annihiliator twin lascannon"]},
@@ -1417,10 +1413,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Leman Russ Executioner", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Executioner plasma cannon"]},
@@ -1438,10 +1433,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Leman Russ Exterminator", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Exterminator autocannon"]},
@@ -1459,10 +1453,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Leman Russ Demolisher", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Demolisher cannon"]},
@@ -1480,10 +1473,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Leman Russ Tank", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 1, tacticalStrength: 2,
+        caf: 2, morale: 4, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Leman Russ battlecannon"]},
@@ -1501,10 +1493,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Leman Russ Vanquisher", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 1, tacticalStrength: 2,
+        caf: 2, morale: 4, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Vanquisher battlecannon"]},
@@ -1522,10 +1513,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Lightning Fighter", {
         detachmentType: "Vehicle", scale: 2, move: 30, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"}, {saveType: "Armour", save: 5, arc: "Rear"},
+            {saveType: "Armour", save: 4, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [
             {name: "Cannon", possibleModelLoadouts: [
                 {loadout: "Lightning twin lascannon",}, 
@@ -1542,10 +1533,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Malcador Infernus", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 1, morale: 4, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 1, morale: 4, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Malcador inferno gun"]},
@@ -1562,10 +1552,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Malcador Annihilator", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Malcador Vanquisher battlecannon"]},
@@ -1588,10 +1577,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Malcador Tank", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Malcador battlecannon"]},
@@ -1614,10 +1602,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Malcador Vanquisher", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Malcador Vanquisher battlecannon"]},
@@ -1640,10 +1627,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Marauder Bomber", {
         detachmentType: "Vehicle", scale: 2, move: 24, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Nose Mounted lascannon", "Marauder heavy bolter turrets", "Marauder bomb bay"]}, 
@@ -1659,10 +1646,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Marauder Colossus", {
         detachmentType: "Vehicle", scale: 2, move: 22, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Colossus Bomb", "Nose Mounted heavy bolter", "Rear Mounted heavy bolter"]}, 
@@ -1678,10 +1665,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Marauder Destroyer", {
         detachmentType: "Vehicle", scale: 2, move: 24, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Nose Mounted autocannon array", "Marauder heavy bolter turrets", "Destroyer bomb bay"]}, 
@@ -1697,10 +1684,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Marauder Pathfinder", {
         detachmentType: "Vehicle", scale: 2, move: 22, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Nose Mounted heavy bolter", "Rear Mounted heavy bolter"]}, 
@@ -1716,10 +1703,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Shadowsword", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 6, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -1738,10 +1724,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Stormblade", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 6, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -1760,10 +1745,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Stormhammer", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 6, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -1784,10 +1768,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Stormsword", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 6, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 4, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 4, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -1804,7 +1787,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 1, morale: 3, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 1, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name: "", possibleModelLoadouts: [{
             loadout: "", weaponTypes: ["Auxilia lasrifles"]
         }]}],
@@ -1812,10 +1795,10 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Thunderbolt Fighter", {
         detachmentType: "Vehicle", scale: 2, move: 25, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"}, {saveType: "Armour", save: 5, arc: "Rear"},
+            {saveType: "Armour", save: 4, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2,
+        caf: 0, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Thunderbolt twin-linked lascannon"]}, 
@@ -1833,10 +1816,9 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
     }],
     ["Valdor", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 1, morale: 4, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 1, morale: 4, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Neutron beam laser"]},
@@ -1855,7 +1837,7 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 1, morale: 4, wounds: 1, tacticalStrength: 6, voidShields: 0,
+        caf: 1, morale: 4, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [{name: "", possibleModelLoadouts: [
             {loadout: "", weaponTypes: ["Auxilia laspistols", "Power axes"]}
         ]}],
@@ -1864,5 +1846,6 @@ const statsForModelType = new Map<AuxiliaModelName, Stats>([
 ]);
 
 export function getStatsForAuxiliaModelType(modelName: AuxiliaModelName): Stats | undefined {
-    return statsForModelType.get(modelName)
+    const raw = statsForModelType.get(modelName);
+    return raw === undefined ? undefined : deriveStats(raw);
 }

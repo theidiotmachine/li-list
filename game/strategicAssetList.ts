@@ -1,3 +1,4 @@
+import { deriveStats, RawStats } from "./unitRules.ts";
 import { getMechanicumDetachmentConfigurationForDetachmentName } from "./mechanicumList.ts";
 import { MechanicumDetachmentName } from "./mechanicumTypes.ts";
 import { CollegiaTitanicaFormationName, QuestorisFamiliaFormationName, StrategicAssetDetachmentName, StrategicAssetFormationName, StrategicAssetModelName } from "./strategicAssetTypes.ts";
@@ -735,22 +736,24 @@ export function getStrategicAssetDetachmentConfigurationForDetachmentName(detach
         ?? getMechanicumDetachmentConfigurationForDetachmentName(detachmentName)
         ?? {modelGroupShapes: []}
 }
-const statsForModelType = new Map<StrategicAssetModelName, Stats>([
+const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
     ["Acastus Knight Asterius", {
         detachmentType: "Knight", scale: 4, move: 6, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 7, morale: 2, wounds: 4, tacticalStrength: 1, voidShields: 0,
+        caf: 7, morale: 2, wounds: 4, voidShields: 0,
         modelLoadoutSlots: [],//TODO
         unitTraits: ["Blessed Auto-simulacra", "Independent"],
     }],
     ["Acastus Knight Porphyrion", {
         detachmentType: "Knight", scale: 4, move: 6, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 7, morale: 2, wounds: 4, tacticalStrength: 1, voidShields: 0,
+        caf: 7, morale: 2, wounds: 4, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Body", possibleModelLoadouts: [
                 {loadout: "Acastus lascannon"}, 
@@ -768,10 +771,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Cerastus Knight Atrapos", {
         detachmentType: "Knight", scale: 4, move: 9, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 11, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Atrapos lascutter", "Graviton singularity cannon"]}
@@ -781,10 +785,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Acheron", {
         detachmentType: "Knight", scale: 4, move: 9, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 11, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Acheron pattern flame cannon", "Reaper chainfist", "In-built twin-linked heavy bolters"]}
@@ -794,10 +799,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Castigator", {
         detachmentType: "Knight", scale: 4, move: 9, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 11, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Castigator pattern bolt cannon", "Tempest warblade"]}
@@ -807,10 +813,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Crusader", {
         detachmentType: "Knight", scale: 4, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 4, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Ion Shield", save: 4, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 8, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Heavy stubber", "Thermal cannon"]}
@@ -828,10 +835,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Errant", {
         detachmentType: "Knight", scale: 4, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 8, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Heavy stubber", "Thermal cannon"]}
@@ -849,10 +857,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Gallant", {
         detachmentType: "Knight", scale: 4, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 8, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Meltagun", "Thunderstrike gauntlet"]}
@@ -870,10 +879,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Lancer", {
         detachmentType: "Knight", scale: 4, move: 9, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 2, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 2, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 11, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Shock lance", "Ion gauntlet shield"],}
@@ -883,10 +893,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Magaera", {
         detachmentType: "Knight", scale: 4, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 8, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Hekaton siege claw", "Lightning cannon", "Phased plasma-fusil"],}
@@ -896,10 +907,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Paladin", {
         detachmentType: "Knight", scale: 4, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 8, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Heavy stubber", "Rapid-fire battlecannon"]}
@@ -917,10 +929,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Styrix", {
         detachmentType: "Knight", scale: 4, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 8, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Graviton gun", "Hekaton siege claw", "Volkite chieorovile"]}
@@ -930,10 +943,11 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Knight Warden", {
         detachmentType: "Knight", scale: 4, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}, 
-            {saveType: "Ion Shield", save: 3, arc: "Front"}, {saveType: "Invuln", save: 6, arc: "Front"}
+            {saveType: "Armour", save: 2, arc: "Front"},
+            {saveType: "Ion Shield", save: 3, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 8, morale: 2, wounds: 3, tacticalStrength: 1, voidShields: 0,
+        caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Questoris-avenger gatling cannon", "Meltagun"]}
@@ -953,10 +967,9 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     //Titans
     ["Dire Wolf Titan", {
         detachmentType: "Titan", scale: 5, move: 7, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 10, wounds: 5, tacticalStrength: 0, voidShields: 2,
+        caf: 10, wounds: 5, voidShields: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Ardex mega-bolters"]}
@@ -971,10 +984,9 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Reaver Battle Titan", {
         detachmentType: "Titan", scale: 5, move: 6, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 12, wounds: 6, tacticalStrength: 0, voidShields: 4,
+        caf: 12, wounds: 6, voidShields: 4,
         modelLoadoutSlots: [{name: "Left", possibleModelLoadouts: [
             {loadout: "Reaver chainfist"}, //TODO
             {loadout: "Reaver gatling blaster"}, //TODO
@@ -1004,19 +1016,17 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Warbringer Nemesis Titan", {
         detachmentType: "Titan", scale: 5, move: 5, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 12, wounds: 6, tacticalStrength: 0, voidShields: 6,
+        caf: 12, wounds: 6, voidShields: 6,
         modelLoadoutSlots: [], //TODO
         unitTraits: [],
     }],
     ["Warhound Titan", {
         detachmentType: "Titan", scale: 5, move: 7, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 10, wounds: 5, tacticalStrength: 0, voidShields: 2,
+        caf: 10, wounds: 5, voidShields: 2,
         modelLoadoutSlots: [{name: "Left", possibleModelLoadouts: [
             {loadout: "Conversion beam dissolutor"},
             {loadout: "Graviton eradicator"},
@@ -1049,42 +1059,39 @@ const statsForModelType = new Map<StrategicAssetModelName, Stats>([
     }],
     ["Warlord Battle Titan", {
         detachmentType: "Titan", scale: 5, move: 5, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 14, wounds: 7, tacticalStrength: 0, voidShields: 8,
+        caf: 14, wounds: 7, voidShields: 8,
         modelLoadoutSlots: [], //TODO
         unitTraits: [],
     }],
     ["Warlord-Sinister", {
         detachmentType: "Titan", scale: 5, move: 5, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 14, wounds: 7, tacticalStrength: 0, voidShields: 6,
+        caf: 14, wounds: 7, voidShields: 6,
         modelLoadoutSlots: [], //TODO
         unitTraits: ["Dread Aura (8)", "Loyalist", "Nechrotechnica"],
     }],
     ["Warmaster Titan", {
         detachmentType: "Titan", scale: 5, move: 5, saves: [
-            {saveType: "Armour", save: 1, arc: "Front"},
-            {saveType: "Armour", save: 2, arc: "Rear"},
+            {saveType: "Armour", save: 1, arc: "Front"}
         ],
-        caf: 18, wounds: 8, tacticalStrength: 0, voidShields: 12,
+        caf: 18, wounds: 8, voidShields: 12,
         modelLoadoutSlots: [], //TODO
         unitTraits: [],
     }],
     ["Warmaster Iconoclast", {
         detachmentType: "Titan", scale: 5, move: 6, saves: [
-            {saveType: "Armour", save: 1, arc: "Front"},
-            {saveType: "Armour", save: 2, arc: "Rear"},
+            {saveType: "Armour", save: 1, arc: "Front"}
         ],
-        caf: 18, wounds: 8, tacticalStrength: 0, voidShields: 12,
+        caf: 18, wounds: 8, voidShields: 12,
         modelLoadoutSlots: [], //TODO
         unitTraits: [],
     }],
 ]);
 
 export function getStatsForStrategicAssetModelType(modelName: StrategicAssetModelName): Stats | undefined {
-    return statsForModelType.get(modelName)
+    const raw = statsForModelType.get(modelName);
+    return raw === undefined ? undefined : deriveStats(raw);
 }

@@ -1,3 +1,4 @@
+import { deriveStats, RawStats } from "./unitRules.ts";
 import { LegionDetachmentName, LegionFormationName, LegionModelName } from "./legionTypes.ts";
 import { getMechanicumDetachmentConfigurationForDetachmentName } from "./mechanicumList.ts";
 import { MechanicumDetachmentName } from "./mechanicumTypes.ts";
@@ -1561,7 +1562,7 @@ export function getLegionDetachmentConfigurationForDetachmentName(detachmentName
         ?? {modelGroupShapes: []}
 }
 
-const statsForModelType = new Map<LegionModelName, Stats>([
+const statsForModelType = new Map<LegionModelName, RawStats>([
     ["Araknae Weapons Platform", {
         detachmentType: "Vehicle", scale: 2, move: 0, saves: [{saveType: "Armour", save: 4, arc: "All"}],
         caf: -2, wounds: 1, voidShields: 0,
@@ -1575,10 +1576,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Ascalon", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 4, morale: 3, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 4, morale: 3, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Ascalon inferno gun", weaponTypes: ["Ascalon inferno gun"]}, 
@@ -1600,7 +1600,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 7, saves: [
             {saveType: "Armour", save: 5, arc: "All"}
         ],
-        caf: 3, morale: 3, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 3, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Bolt pistols"]}
@@ -1610,10 +1610,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Cerberus", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 3, morale: 3, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 3, morale: 3, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "Hull Mounted neutron laser battery"}, 
@@ -1633,7 +1632,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Walker", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 5, morale: 3, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 5, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["In-built twin-linked bolter"]}
@@ -1649,7 +1648,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 4, morale: 2, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 4, morale: 2, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Legion bolters"]}
@@ -1662,7 +1661,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Vehicle", scale: 2, saves: [
             {saveType: "Armour", save: 4, arc: "All"}
         ],
-        caf: -8, wounds: 1, tacticalStrength: 0, voidShields: 0,
+        caf: -8, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Deathstorm missile launcher"]}
@@ -1674,7 +1673,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Walker", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Sarcophagus mounted weapon", "Aiolus missile launcher"]}
@@ -1690,7 +1689,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Vehicle", scale: 2, saves: [
             {saveType: "Armour", save: 4, arc: "All"}
         ],
-        caf: -8, wounds: 1, tacticalStrength: 0, voidShields: 0,
+        caf: -8, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [],
         unitTraits: ["Drop Pod", "Large Transport (2)"]
     }],
@@ -1698,7 +1697,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Vehicle", scale: 2, saves: [
             {saveType: "Armour", save: 4, arc: "All"}
         ],
-        caf: -3, wounds: 1, tacticalStrength: 0, voidShields: 0,
+        caf: -3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Turret Mounted twin bolter"]}
@@ -1708,10 +1707,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Falchion", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 4, morale: 3, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 4, morale: 3, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Neutron wave cannon"}, 
@@ -1731,10 +1729,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Fellblade", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 4, morale: 3, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 4, morale: 3, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Fellblade accelerator cannon", "Hull Mounted demolisher cannon", "Hull Mounted heavy bolters"]}, 
@@ -1754,10 +1751,10 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Fire Raptor", {
         detachmentType: "Vehicle", scale: 2, move: 25, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 0, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Avenger bolt cannon", "Tempest rockets"]}
@@ -1772,10 +1769,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Glaive", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 4, morale: 3, wounds: 3, tacticalStrength: 2, voidShields: 0,
+        caf: 4, morale: 3, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Volkite carronade", "Hull Mounted heavy bolters"]}, 
@@ -1792,7 +1788,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Cavalry", scale: 1, move: 11, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Jink", save: 6, arc: "All"}
         ],
-        caf: 1, morale: 3, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 1, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Nose Mounted heavy flamer"]}
@@ -1807,10 +1803,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     ["Kratos Commander", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 3, morale: 3, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 3, morale: 3, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "Co-axial autocannon"}, 
@@ -1838,7 +1833,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Cavalry", scale: 1, move: 11, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Jink", save: 6, arc: "All"}
         ],
-        caf: 1, morale: 3, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 1, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Guns", possibleModelLoadouts: [
                 {loadout: "Plasma cannon and heavy bolter", weaponTypes: ["Plasma cannon", "Heavy bolter"]}, 
@@ -1849,9 +1844,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Land Raider", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Sponson Mounted twin-linked lascannon"]}
@@ -1866,10 +1861,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Legion Kratos", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 3, morale: 3, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 3, morale: 3, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "Co-axial autocannon"}, 
@@ -1897,7 +1891,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Cavalry", scale: 1, move: 10, saves: [
             {saveType: "Armour", save: 5, arc: "All"}, {saveType: "Jink", save: 6, arc: "All"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Twin-linked bolters", "Twin plasma guns"],}
@@ -1907,10 +1901,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Legion Predator", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Predator lascannon"}, 
@@ -1930,7 +1923,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 4, saves: [
             {saveType: "Armour", save: 5, arc: "All"},
         ],
-        caf: 1, morale: 3, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 1, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts:[
                 {loadout: "Laser destroyer array"},
@@ -1941,10 +1934,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Legion Sicaran", {
         detachmentType: "Vehicle", scale: 2, move: 10, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Hull Mounted heavy bolter", "Twin-linked accelerator autocannon"]}
@@ -1963,7 +1955,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 0, saves: [
             {saveType: "Armour", save: 5, arc: "All"},
         ],
-        caf: -3, wounds: 1, tacticalStrength: 0, voidShields: 0,
+        caf: -3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts:[
                 {loadout: "Hyperios air-defence missile launcher"},
@@ -1976,7 +1968,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 4, morale: 3, wounds: 1, tacticalStrength: 6, voidShields: 0,
+        caf: 4, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Combi bolters"]}
@@ -1988,7 +1980,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Walker", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 5, morale: 3, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 5, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Leviathan siege claw", "Twin-linked volkite calvier"]}
@@ -2002,10 +1994,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Mastodon", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 4, morale: 3, wounds: 3, tacticalStrength: 2, voidShields: 2,
+        caf: 4, morale: 3, wounds: 3, voidShields: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -2043,7 +2034,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 5, arc: "All"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Plasma guns"]}
@@ -2054,10 +2045,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     ["Predator Commander", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
             {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
             {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 3, morale: 2, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 3, morale: 2, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Predator lascannon"}, 
@@ -2075,9 +2065,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Rhino", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"}, {saveType: "Armour", save: 5, arc: "Rear"}
+            {saveType: "Armour", save: 4, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 0, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Pintle Mounted twin bolter"]}
@@ -2096,10 +2086,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Sabre", {
         detachmentType: "Vehicle", scale: 2, move: 11, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"},
-            {saveType: "Armour", save: 5, arc: "Front"},
+            {saveType: "Armour", save: 4, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [{
                 loadout: "", weaponTypes: ["Sabre missiles"]
@@ -2119,7 +2108,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 4, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 4, morale: 2, wounds: 2, tacticalStrength: 5, voidShields: 0,
+        caf: 4, morale: 2, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Particle shredders", "Saturnine power weapons"]}
@@ -2131,7 +2120,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Walker", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 2, morale: 3, wounds: 2, tacticalStrength: 3, voidShields: 0,
+        caf: 2, morale: 3, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts:[
                 {loadout: "Heavy plasma bombard and disintegrator cannon", weaponTypes: ["Heavy plasma bombard", "Disintegrator cannon"]},
@@ -2144,7 +2133,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 4, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 3, morale: 3, wounds: 2, tacticalStrength: 6, voidShields: 0,
+        caf: 3, morale: 3, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "Plasma bombards and disruption fists", weaponTypes: ["Plasma bombards", "Disruption fists"]},
@@ -2160,7 +2149,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Cavalry", scale: 1, move: 12, saves: [
             {saveType: "Armour", save: 5, arc: "All"}, {saveType: "Jink", save: 6, arc: "All"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 3, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Scimitar heavy bolter"]}
@@ -2170,10 +2159,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Scorpius", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 0, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Scorpius missile launcher", "Pintle Mounted twin-linked bolter"],}, 
@@ -2183,10 +2171,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Sicaran Arcus", {
         detachmentType: "Vehicle", scale: 2, move: 10, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Arcus missile launcher", "Hull Mounted heavy bolter"],}
@@ -2201,10 +2188,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     ["Sicaran Commander", {
         detachmentType: "Vehicle", scale: 2, move: 10, saves: [
             {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"},
+            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
-        caf: 3, morale: 2, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 3, morale: 2, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Hull Mounted heavy bolter"],}
@@ -2226,10 +2212,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Sicaran Omega", {
         detachmentType: "Vehicle", scale: 2, move: 10, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Hull Mounted heavy bolter", "Omega plasma array"]},
@@ -2246,10 +2231,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Sicaran Punisher", {
         detachmentType: "Vehicle", scale: 2, move: 10, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Hull Mounted heavy bolter", "Punisher rotary cannon"],}
@@ -2266,9 +2250,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Spartan", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"}
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 2, morale: 3, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 2, morale: 3, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "Sponson mounted", possibleModelLoadouts: [
                 {loadout: "Quad lascannon"}, 
@@ -2288,10 +2272,10 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Storm Eagle", {
         detachmentType: "Vehicle", scale: 2, move: 25, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 0, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -2307,7 +2291,7 @@ const statsForModelType = new Map<LegionModelName, Stats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 5, arc: "All"},
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 5, voidShields: 0,
+        caf: 2, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Legion bolters"]}
@@ -2317,9 +2301,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Termite", {
         detachmentType: "Vehicle", scale: 2, move: 5, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"}, {saveType: "Armour", save: 5, arc: "Rear"}
+            {saveType: "Armour", save: 4, arc: "Front"}
         ],
-        caf: 1, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 1, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Termite twin-linked bolters"]}, 
@@ -2329,10 +2313,10 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Thunderhawk Gunship", {
         detachmentType: "Vehicle", scale: 2, move: 20, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"}, {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 0, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: [
@@ -2347,10 +2331,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Typhon", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 8, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 3, morale: 3, wounds: 2, tacticalStrength: 2, voidShields: 0,
+        caf: 3, morale: 3, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "Hull Mounted dreadhammer siege cannon"}, 
@@ -2368,10 +2351,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Vindicator", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 0, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Hull Mounted demolisher cannon", "Pintle Mounted twin-linked bolter"],}
@@ -2381,10 +2363,9 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Whirlwind", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Front"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 0, morale: 3, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes:  ["Whirlwind missile launcher", "Pintle Mounted twin-linked bolter"],}, 
@@ -2394,10 +2375,10 @@ const statsForModelType = new Map<LegionModelName, Stats>([
     }],
     ["Xiphon Interceptor", {
         detachmentType: "Vehicle", scale: 2, move: 30, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"}, {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Jink", save: 5, arc: "All"}
         ],
-        caf: 0, wounds: 1, tacticalStrength: 2, voidShields: 0,
+        caf: 0, wounds: 1, voidShields: 0,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Xiphon lascannon array", "Xiphon rotary missile launcher"]}, 
@@ -2412,5 +2393,5 @@ export function getStatsForLegionModelType(modelName: LegionModelName): Stats {
     //I can do this because I've done all the legion stats
     if(out === undefined) 
         throw "Can't find stats";
-    return out;
+    return deriveStats(out);
 }

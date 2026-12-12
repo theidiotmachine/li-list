@@ -1,3 +1,4 @@
+import { deriveStats, RawStats } from "./unitRules.ts";
 import { DarkMechanicumDetachmentName, DarkMechanicumFormationName, DarkMechanicumModelName, MechanicumDetachmentName, MechanicumFormationName, MechanicumModelName } from "./mechanicumTypes.ts";
 import { getQuestorisFamiliaDetachmentNamesForSlot, getStatsForStrategicAssetModelType, getStrategicAssetDetachmentConfigurationForDetachmentName, getStrategicAssetDetachmentNamesForSlot } from "./strategicAssetList.ts";
 import { StrategicAssetDetachmentName, StrategicAssetModelName } from "./strategicAssetTypes.ts";
@@ -951,13 +952,13 @@ export function getMechanicumDetachmentConfigurationForDetachmentName(detachment
         ?? {modelGroupShapes: []}
 }
 
-const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName, Stats>([
+const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName, RawStats>([
     ["Archmagos on Abeyant", {
         detachmentType: "Infantry", scale: 1, move: 6, saves: [
             {saveType: "Armour", save: 4, arc: "All"},
             {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 4, morale: 2, wounds: 2, tacticalStrength: 5,
+        caf: 4, morale: 2, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Volkite serpenta", "Meltagun"]}
@@ -971,7 +972,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
             {saveType: "Armour", save: 4, arc: "All"},
             {saveType: "Invuln", save: 5, arc: "All"}
         ],
-        caf: 3, morale: 2, wounds: 1, tacticalStrength: 5,
+        caf: 3, morale: 2, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Volkite serpenta"]}
@@ -984,7 +985,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Walker", scale: 1, move: 7, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 6, wounds: 2, tacticalStrength: 3,
+        caf: 6, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Autocannon", "Plasma cannon"]}
@@ -996,7 +997,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Walker", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 4, wounds: 2, tacticalStrength: 3,
+        caf: 4, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Mauler bolt cannon", "In-built bolters"]}
@@ -1008,7 +1009,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Walker", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 4, wounds: 2, tacticalStrength: 3,
+        caf: 4, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Domitar missile launcher", "Graviton hammers"]}
@@ -1018,10 +1019,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Errax", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"},
-            {saveType: "Armour", save: 5, arc: "Rear"},
+            {saveType: "Armour", save: 4, arc: "Front"}
         ],
-        caf: 6, wounds: 2, tacticalStrength: 2, constructShields: 1,
+        caf: 6, wounds: 2, constructShields: 1,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Errax meltagun"},
@@ -1035,7 +1035,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Infantry", scale: 1, move: 7, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 1, wounds: 1, tacticalStrength: 5,
+        caf: 1, wounds: 1,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Exo-planar repeaters"},
@@ -1046,10 +1046,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Karacnos", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2,
+        caf: 0, morale: 3, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Lightning locks", "Karacnos mortar battery", "Shock ram"]}, 
@@ -1059,10 +1058,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Krios", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2,
+        caf: 0, morale: 3, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Volkite calvier sponsons"]}, 
@@ -1076,10 +1074,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Krios Venator", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2,
+        caf: 0, morale: 3, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Pulsar-fusil", "Volkite calvier sponsons"]}, 
@@ -1091,7 +1088,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}
         ],
-        caf: 3, morale: 3, wounds: 1, tacticalStrength: 5,
+        caf: 3, morale: 3, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                {loadout: "", weaponTypes:["Myrmidon volkites", "Conversion beamers"]},
@@ -1103,7 +1100,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}
         ],
-        caf: 6, morale: 3, wounds: 1, tacticalStrength: 5,
+        caf: 6, morale: 3, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Maxima bolters", "Myrmidon plasma-fusil"]}
@@ -1113,10 +1110,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Serperos", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 7, saves: [
-            {saveType: "Armour", save: 2, arc: "Front"},
-            {saveType: "Armour", save: 3, arc: "Rear"},
+            {saveType: "Armour", save: 2, arc: "Front"}
         ],
-        caf: 3, wounds: 2, tacticalStrength: 2, constructShields: 2,
+        caf: 3, wounds: 2, constructShields: 2,
         modelLoadoutSlots: [
             {name: "Carapace", possibleModelLoadouts: [
                 {loadout: "Exo-planar bombard"},
@@ -1131,10 +1127,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Scintillax", {
         detachmentType: "Vehicle", scale: 2, move: 7, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 3, wounds: 2, tacticalStrength: 2, constructShields: 1,
+        caf: 3, wounds: 2, constructShields: 1,
         modelLoadoutSlots: [
             {name: "Primary", possibleModelLoadouts: [
                 {loadout: "Scintillax lascutter"},
@@ -1149,7 +1144,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
             {saveType: "Armour", save: 5, arc: "All"},
             {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 2, morale: 3, wounds: 1, tacticalStrength: 5,
+        caf: 2, morale: 3, wounds: 1,
         modelLoadoutSlots: [], //literally no guns
         unitTraits: ["Attached Deployment", "Battlesmith", "Cortex Controller"],
         commandAttachment: "MechanicumHQ"
@@ -1158,7 +1153,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: -1, wounds: 1, tacticalStrength: 5,
+        caf: -1, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Las-locks"]}
@@ -1168,10 +1163,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Tenebrax", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 4, arc: "Front"},
-            {saveType: "Armour", save: 5, arc: "Rear"},
+            {saveType: "Armour", save: 4, arc: "Front"}
         ],
-        caf: 1, wounds: 2, tacticalStrength: 2,
+        caf: 1, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [{loadout: "", weaponTypes: ["Storm laser flenser"]}]},
             {name: "Primary", possibleModelLoadouts: [
@@ -1186,7 +1180,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Infantry", scale: 1, move: 7, saves: [
             {saveType: "Armour", save: 5, arc: "All"},
         ],
-        caf: 1, wounds: 1, tacticalStrength: 5, morale: 3,
+        caf: 1, wounds: 1, morale: 3,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Lightning guns", "Multi-melta"]}
@@ -1198,7 +1192,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Walker", scale: 1, move: 4, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 4, wounds: 2, tacticalStrength: 3,
+        caf: 4, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Mauler bolt cannon"]}
@@ -1212,10 +1206,9 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
     }],
     ["Triaros", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
-            {saveType: "Armour", save: 3, arc: "Front"},
-            {saveType: "Armour", save: 4, arc: "Rear"},
+            {saveType: "Armour", save: 3, arc: "Front"}
         ],
-        caf: 0, morale: 3, wounds: 1, tacticalStrength: 2,
+        caf: 0, morale: 3, wounds: 1,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Twin-linked volkite calviers", "Twin-linked mauler bolt cannon"]}, 
@@ -1227,7 +1220,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Infantry", scale: 1, move: 7, saves: [
             {saveType: "Armour", save: 5, arc: "All"},
         ],
-        caf: 3, wounds: 1, tacticalStrength: 5, morale: 3,
+        caf: 3, wounds: 1, morale: 3,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Volkite incinerators"]}
@@ -1239,7 +1232,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Walker", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 3, wounds: 2, tacticalStrength: 3,
+        caf: 3, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Rotor cannon", "Lightning guns", "Power blade arrays"]}
@@ -1251,7 +1244,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
         detachmentType: "Cavalry", scale: 1, move: 9, saves: [
             {saveType: "Armour", save: 4, arc: "All"}, {saveType: "Invuln", save: 6, arc: "All"}
         ],
-        caf: 2, wounds: 2, tacticalStrength: 3,
+        caf: 2, wounds: 2,
         modelLoadoutSlots: [
             {name: "", possibleModelLoadouts: [
                 {loadout: "", weaponTypes: ["Arc blasters", "Vultarax havoc launcher"]}
@@ -1262,6 +1255,7 @@ const statsForModelType = new Map<MechanicumModelName | DarkMechanicumModelName,
 ]);
 
 export function getStatsForMechanicumModelName(modelName: MechanicumModelName | DarkMechanicumModelName | StrategicAssetModelName): Stats | undefined {
-    return statsForModelType.get(modelName as MechanicumModelName | DarkMechanicumModelName) ??
+    const raw = statsForModelType.get(modelName as MechanicumModelName | DarkMechanicumModelName);
+    return raw !== undefined ? deriveStats(raw) :
         getStatsForStrategicAssetModelType(modelName as StrategicAssetModelName);
 }
