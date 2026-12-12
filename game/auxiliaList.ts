@@ -1355,11 +1355,11 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
             {saveType: "Armour", save: 6, arc: "All"},
         ],
-        caf: 3, morale: 4, wounds: 1, voidShields: 0,
+        caf: 3, morale: 4, wounds: 2, voidShields: 0,
         modelLoadoutSlots: [{name: "", possibleModelLoadouts: [{
             loadout: "", weaponTypes: ["Charonite claws"]
         }]}],
-        unitTraits: ["Furious Charge"]
+        unitTraits: ["Bulky", "Furious Charge"]
     }],
     ["Cyclops", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [

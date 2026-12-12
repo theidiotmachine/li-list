@@ -575,7 +575,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 18, dice: 2, hit: 4, ap: -2, traits: ["Barrage", "Light AT"]},
     ]}],
     ["Sentinel missile launcher", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 20, dice: 2, hit: 5, ap: 0, traits: ["Ignores Cover", "Light AT"]},
+        {minRange: 0, maxRange: 20, dice: 2, hit: 5, ap: 0, traits: ["Ignores Cover", "Light"]},
         {minRange: 0, maxRange: 20, dice: 1, hit: 4, ap: -1, traits: ["Anti-tank"]},
     ]}],
     ["Serperos lascutters", {arc: "Front", profiles: [
@@ -605,7 +605,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
     ["Sponson Mounted heavy bolters", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 12, dice: 2, hit: 5, ap: 0, traits: ["Light", "Point Defence"]},
     ]}],
-    ["Sponson Mounted heavy flamers", {arc: "All", profiles: [
+    ["Sponson Mounted heavy flamers", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 6, dice: 2, hit: 4, ap: 0, traits: ["Ignores Cover", "Light", "Point Defence"]},
     ]}],
     ["Sponson Mounted lascannon", {arc: "Front", profiles: [
