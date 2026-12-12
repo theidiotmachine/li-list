@@ -6,7 +6,7 @@
 .env.local
 
 # npm dependencies
-node_modules/
+node_modules
 .dev.vars
 .wrangler/
 public/build/
