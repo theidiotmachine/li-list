@@ -3,7 +3,7 @@ import { AppState } from "../islands/App.tsx";
 import { FormationWidget } from "./FormationWidget.tsx";
 import { ArmyPrimaryArmyListSelect } from "./ArmyPrimaryArmyListSelect.tsx";
 import { ArmyAllegianceSelect } from "./ArmyAllegianceSelect.tsx";
-import { IS_BROWSER } from "$fresh/runtime.ts";
+import { IS_BROWSER } from "../lib/runtime.ts";
 import { LoadingState } from "../state/appState.ts";
 import { ArmyValidity, ArmyValidityText } from "./ArmyValidity.tsx";
 import { Allegiance, ArmyListName } from "../game/types.ts";

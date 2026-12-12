@@ -1,0 +1,18 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "li-list",
+	"main": "worker/index.tsx",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS"
+	},
+	"kv_namespaces": [
+		{
+			"binding": "KV",
+			"id": "aaa64dcc88214db0b36a1b3e38f33c10"
+			// Run `npx wrangler kv namespace create li-list` and put the returned id here.
+			// "id": "<namespace id>"
+		}
+	]
+}

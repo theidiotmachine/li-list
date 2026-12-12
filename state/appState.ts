@@ -1,3 +1,4 @@
+import { IS_BROWSER } from "../lib/runtime.ts";
 import { computed, Signal, signal } from "@preact/signals";
 import {
   Allegiance,
@@ -1403,7 +1404,8 @@ function createAppState(): AppStateType {
     points: 0,
     alliedPoints: 0,
     primaryPoints: 0,
-    uuid: crypto.randomUUID(),
+    // Workers forbid random values in global scope, and SSR never uses this uuid
+    uuid: IS_BROWSER ? crypto.randomUUID() : "",
     name: defaultArmyName(),
     maxPoints: 0,
     primaryArmyListName: "" as ArmyListName | "",

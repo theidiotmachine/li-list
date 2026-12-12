@@ -1,4 +1,4 @@
-import { IS_BROWSER } from "$fresh/runtime.ts";
+import { IS_BROWSER } from "../lib/runtime.ts";
 
 export type LoginLinkProps = {
     text: string;

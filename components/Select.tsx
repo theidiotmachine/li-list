@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from "preact/hooks";
 import { createRef } from "preact";
-import { VNode } from "preact/src/index.d.ts";
+import type { VNode } from "preact";
 
 export type SelectOptionProps<T> = {
     type: "option";

@@ -1,24 +1,12 @@
-import { Handlers } from "$fresh/server.ts";
 import { grayscale, PageSizes, PDFDocument, PDFFont, PDFPage, StandardFonts } from "pdf-lib";
-import { decodeBase64 } from "jsr:@std/encoding/base64";
-import { gunzip } from "jsr:@deno-library/compress";
+import { decodeBase64GzipJson } from "../lib/base64.ts";
+import type { Env } from "../worker/env.ts";
 import { Army, ModelName, Save, SaveArc, SaveType, Stats } from "../game/types.ts";
 import { loadArmyKV } from "../server/kv.ts";
 import { SaveModifier, WeaponArc, WeaponStats, WeaponStatsAtRange, WeaponType } from "../game/weaponTypes.ts";
 import { getStatsForModelName } from "../game/lists.ts";
 import { getWeaponStats } from "../game/weapons.ts";
 
-function decodeBase64Gzip(encodedArmyString: string): string {
-  const zippedArmyString = decodeBase64(decodeURIComponent(encodedArmyString));
-  const armyAsJson = new TextDecoder().decode(gunzip(zippedArmyString));
-  return armyAsJson;
-}
-
-function decodeBase64GzipJson<T>(encodedArmyString: string): T {
-  const armyAsJson = decodeBase64Gzip(encodedArmyString);
-  const army = JSON.parse(armyAsJson);
-  return army as T;
-}
 
 type NamedStats = {
     stats: Stats;
@@ -534,11 +522,8 @@ async function createPdf(army: Army) {
     return bytes;
 }
 
-export const handler: Handlers = {
-  async GET(req) {
-    const url = URL.parse(req.url);
-    if(url == null)
-        return new Response("URL not valid", {status: 400});
+export async function handle(req: Request, env: Env): Promise<Response> {
+    const url = new URL(req.url);
 
     const encodedArmyString = url.searchParams.get("army") ?? "";
     const clouduuid = url.searchParams.get("clouduuid") ?? "";
@@ -547,9 +532,9 @@ export const handler: Handlers = {
 
     let army = undefined;
         if(encodedArmyString != "")
-            army=decodeBase64GzipJson<Army>(encodedArmyString);
+            army=await decodeBase64GzipJson<Army>(encodedArmyString);
         else {
-            const kvsa = await loadArmyKV(clouduuid);
+            const kvsa = await loadArmyKV(env.KV, clouduuid);
             if(kvsa == undefined)
                 return new Response("No army param", {status: 400});    
             army = JSON.parse(kvsa.jsonData);
@@ -557,7 +542,7 @@ export const handler: Handlers = {
         
     const fileName = army.name.trim().replace(/ +/g, '-').replace(/[^a-z0-9\-]/gi, '_').toLowerCase()+"_stats";
     return createPdf(army).then((s)=>{
-        return new Response(s, {
+        return new Response(s as Uint8Array<ArrayBuffer>, {
             status: 200,
             headers: {
                 "content-type": "application/pdf",
@@ -566,5 +551,4 @@ export const handler: Handlers = {
             }
         }
     )});
-  }
 }

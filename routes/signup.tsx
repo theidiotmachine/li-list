@@ -1,19 +1,14 @@
-import {Handlers, PageProps} from "$fresh/server.ts";
+import type { PageProps } from "../lib/pageProps.ts";
 
 interface Data {
   redirect: string;
   failedString: string;
 }
 
-export const handler: Handlers = {
-  GET(req, ctx) {
-    
-    const url = new URL(req.url);
-    const redirect = url.searchParams.get("redirect") ?? "/";
-    const failedString = url.searchParams.get("failed") ?? "false";
-    const data = {redirect, failedString};
-    return ctx.render!(data);
-  }
+export function getData(url: URL): Data {
+  const redirect = url.searchParams.get("redirect") ?? "/";
+  const failedString = url.searchParams.get("failed") ?? "false";
+  return { redirect, failedString };
 }
 
 export default function Signup(props: PageProps<Data>) {
