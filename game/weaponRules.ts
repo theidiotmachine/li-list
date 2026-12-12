@@ -3,7 +3,7 @@
  * (dice, to-hit, range, arc, one AP value, traits). Every rule here is a rule from the rulebook's
  * weapon-trait and special-ability tables; nothing about a particular weapon is typed twice.
  */
-import { SaveModifier, WeaponArc, WeaponStatsAtRange, WeaponTrait } from "./weaponTypes.ts";
+import { SaveModifier, traitValue, WeaponArc, WeaponStatsAtRange, WeaponTrait } from "./weaponTypes.ts";
 
 /** What the book prints for one weapon profile. */
 export type RawWeaponProfile = {
@@ -29,17 +29,12 @@ const has = (traits: WeaponTrait[], t: WeaponTrait) => traits.includes(t);
 
 /** Wounds a Wrecker (X) weapon inflicts on a structure that fails its save. */
 function wreckerWounds(traits: WeaponTrait[]): number | undefined {
-    if (has(traits, "Wrecker (3)")) return 3;
-    if (has(traits, "Wrecker (2)")) return 2;
-    if (has(traits, "Wrecker (1)")) return 1;
-    return undefined;
+    return traitValue(traits, "Wrecker");
 }
 
 /** Extra wounds from Engine Killer (X) against vehicles, super-heavy vehicles, knights and titans. */
 function engineKillerWounds(traits: WeaponTrait[]): number {
-    if (has(traits, "Engine Killer (2)")) return 2;
-    if (has(traits, "Engine Killer (1)")) return 1;
-    return 0;
+    return traitValue(traits, "Engine Killer") ?? 0;
 }
 
 /**

@@ -7,6 +7,7 @@ import { join } from "node:path";
 import { allWeaponNames, getRawWeaponStats } from "../../game/weapons.ts";
 import { getStatsForModelName } from "../../game/lists.ts";
 import { AllModelNames } from "../../game/types.ts";
+import { matchesUnion, readUnion } from "./traits.ts";
 // @ts-expect-error plain JS module
 import { parsePage } from "./parse.mjs";
 
@@ -18,7 +19,8 @@ function unionStrings(file: string, typeName: string): Set<string> {
     const block = src.slice(start, src.indexOf(";", start));
     return new Set([...block.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1].replace(/\\"/g, '"')));
 }
-const knownWeaponTraits = unionStrings("game/weaponTypes.ts", "WeaponTrait");
+const weaponTraitUnion = readUnion("game/weaponTypes.ts", "WeaponTrait");
+const knownWeaponTraits = weaponTraitUnion.literals;
 const knownUnitTraits = unionStrings("game/types.ts", "UnitTrait");
 
 type Profile = { minRange?: number; maxRange?: number; dice?: number | string; hit?: number; ap?: number; structureAp?: number; traits: string[] };
@@ -86,7 +88,7 @@ for (const model of readdirSync(dir, { withFileTypes: true }).filter((d) => d.is
         const t: Tally = { fields: 0, wrong: 0, notes: [] };
         let matched = 0; const unknownNames: string[] = [];
         for (const w of weapons) {
-            for (const p of w.profiles) for (const tr of p.traits) if (!knownWeaponTraits.has(tr)) notes.push(`unknown weapon trait "${tr}" (${w.name})`);
+            for (const p of w.profiles) for (const tr of p.traits) if (!matchesUnion(weaponTraitUnion, tr)) notes.push(`unknown weapon trait "${tr}" (${w.name})`);
             const d = dataWeapons.get(norm(w.name));
             if (!d) { unknownNames.push(w.name); const odd = unfamiliarWords(w.name); if (odd.length) notes.push(`check spelling of "${w.name}": unfamiliar ${odd.join(", ")}`); continue; }
             matched++; compareWeapon(w, d, t);

@@ -252,7 +252,26 @@ export type WeaponType =
     "Wing bombs" |
     "Wing Mounted lascannon" |
     "Xiphon lascannon array" |
-    "Xiphon rotary missile launcher" 
+    "Xiphon rotary missile launcher" |
+    "Anvilus pattern defence batteries" |
+    "Apocalypse missile array" |
+    "Ardex-defensor bombard turrets" |
+    "Ardex-defensor lascannon turrets" |
+    "Ardex-defensor mauler bolt cannon turrets" |
+    "Cruciator gatling array" |
+    "Desolator chainsword" |
+    "Kirus grav imploder" |
+    "Kirus siege drill" |
+    "Melta cannon" |
+    "Reaver Titan warp missile" |
+    "Reaver laser blaster" |
+    "Reaver melta cannon" |
+    "Reaver power fist" |
+    "Reaver volcano cannon" |
+    "Revelator missile launcher" |
+    "Sarcophagus Mounted weapons" |
+    "Siege melta array" |
+    "Sinistramanus Tenebrae"
 ;
 
 export type WeaponTrait = 
@@ -262,7 +281,7 @@ export type WeaponTrait =
     "Anti-tank" |
     "Barrage" |
     "Beam" |
-    "Blast (3\")" |
+    `Blast (${number}")` |
     "Bombing Run" |
     "Bunker Buster" |
     "Burrowing" |
@@ -272,19 +291,20 @@ export type WeaponTrait =
     "Deflagrate" |
     "Demolisher" |
     "Disruptive" |
-    "Engine Killer (1)" |
-    "Engine Killer (2)" |
+    `Engine Killer (${number})` |
     "Firestorm" |
     "Graviton Pulse" |
+    "Heavy Barrage" |
+    "Heavy Beam" |
     "Ignores Cover" |
     "Impale" |
     "Light" |
     "Light AT" |
-    "Limited (1)" |
-    "Limited (2)" |
+    `Limited (${number})` |
     "Neutron-flux" |
     "Point Defence" |
     "Power Capacitor" |
+    "Psi" |
     "Quake" |
     "Rapid Fire" |
     "Reach" |
@@ -296,9 +316,8 @@ export type WeaponTrait =
     "Shred" |
     "Skyfire" | 
     "Tracking" |
-    "Wrecker (1)" |
-    "Wrecker (2)" |
-    "Wrecker (3)"
+    "Warp" |
+    `Wrecker (${number})`
 ;
 
 export type SaveModifier = {
@@ -326,6 +345,15 @@ export type WeaponArc =
     "Melee" |
     "Rear"
 ;
+
+/** The X of a trait written "Name (X)", e.g. 3 for "Wrecker (3)", or undefined if the weapon lacks it. */
+export const traitValue = (traits: WeaponTrait[], name: string): number | undefined => {
+    for (const t of traits) {
+        const m = t.match(/^(.+?) \((\d+)"?\)$/);
+        if (m && m[1] == name) return Number(m[2]);
+    }
+    return undefined;
+}
 
 export const hasWeaponTrait = (traits: WeaponTrait[], trait: WeaponTrait): boolean =>
     traits.findIndex((t)=>t==trait) != -1

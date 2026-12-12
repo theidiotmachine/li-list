@@ -7,6 +7,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { allWeaponNames } from "../../game/weapons.ts";
+import { matchesUnion, readUnion } from "./traits.ts";
 // @ts-expect-error plain JS module
 import { parsePage } from "./parse.mjs";
 
@@ -17,9 +18,7 @@ const [dir, ...models] = process.argv.slice(2);
 if (!dir || models.length < 2) { console.error("Usage: extract:emit <dir> <modelA> <modelB> ..."); process.exit(2); }
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
 
-const src = readFileSync("game/weaponTypes.ts", "utf8");
-const start = src.indexOf("export type WeaponTrait");
-const knownTraits = new Set([...src.slice(start, src.indexOf(";", start)).matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1].replace(/\\"/g, '"')));
+const knownTraits = readUnion("game/weaponTypes.ts", "WeaponTrait");
 const known = new Set(allWeaponNames().map((n) => norm(n)));
 
 const profileText = (p: Profile) => JSON.stringify({ ...p, traits: [...p.traits].sort() });
@@ -58,7 +57,7 @@ for (const file of pages) {
         }
         const w = present[0];
         for (const t of new Set(present.flatMap((p) => p.profiles.flatMap((x) => x.traits))))
-            if (!knownTraits.has(t)) notes.push(`trait ${tsString(t)} is not in WeaponTrait yet`);
+            if (!matchesUnion(knownTraits, t)) notes.push(`trait ${tsString(t)} is not in WeaponTrait yet`);
         (notes.length ? review : clean).push(`// ${file}\n` + emit(w, notes));
     }
 }

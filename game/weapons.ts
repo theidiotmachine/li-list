@@ -796,7 +796,67 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
     ]}],
     ["Xiphon rotary missile launcher", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 24, dice: 2, hit: 4, ap: -1, traits: ["Skyfire", "Tracking"]},
-    ]}]
+    ]}],
+    ["Anvilus pattern defence batteries", {arc: "All", profiles: [
+        {minRange: 0, maxRange: 20, dice: 5, hit: 5, ap: -1, traits: ["Point Defence", "Skyfire"]},
+    ]}],
+    ["Apocalypse missile array", {arc: "Front", profiles: [
+        {minRange: 8, maxRange: 100, dice: 4, hit: 4, ap: -1, traits: ["Heavy Barrage"]},
+    ]}],
+    ["Ardex-defensor bombard turrets", {arc: "All", profiles: [
+        {minRange: 0, maxRange: 15, dice: 4, hit: 5, ap: -2, traits: ["Barrage", "Light AT", "Ignores Cover"]},
+    ]}],
+    ["Ardex-defensor lascannon turrets", {arc: "Rear", profiles: [
+        {minRange: 0, maxRange: 16, dice: 2, hit: 5, ap: -1, traits: ["Anti-tank", "Point Defence"]},
+    ]}],
+    ["Ardex-defensor mauler bolt cannon turrets", {arc: "All", profiles: [
+        {minRange: 0, maxRange: 8, dice: 5, hit: 5, ap: -2, traits: ["Light AT", "Point Defence"]},
+    ]}],
+    ["Cruciator gatling array", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 24, dice: 14, hit: 5, ap: -1, traits: ["Light AT", "Shieldbane", "Shred"]},
+    ]}],
+    ["Desolator chainsword", {arc: "Melee", profiles: [
+        {traits: ["Engine Killer (2)", "Reach", "Rend"]},
+    ]}],
+    ["Kirus grav imploder", {arc: "All", profiles: [
+        {minRange: 0, maxRange: 6, dice: 2, hit: 3, ap: -3, traits: ["Demolisher", "Ignores Cover", "Quake"]},
+        {structureAp: -5, traits: ["Rend", "Wrecker (5)"]},
+    ]}],
+    ["Kirus siege drill", {arc: "Melee", profiles: [
+        {structureAp: -7, traits: ["Rend", "Wrecker (8)"]},
+    ]}],
+    ["Melta cannon", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 14, dice: 2, hit: 4, ap: -3, traits: ["Anti-tank", "Demolisher"]},
+        {minRange: 0, maxRange: 8, dice: 2, hit: 3, ap: -4, traits: ["Anti-tank", "Demolisher", "Engine Killer (2)"]},
+    ]}],
+    ["Reaver laser blaster", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 40, dice: 3, hit: 4, ap: -3, traits: []},
+    ]}],
+    ["Reaver power fist", {arc: "Melee", profiles: [
+        {structureAp: -4, traits: ["Engine Killer (1)", "Rend", "Wrecker (4)"]},
+    ]}],
+    ["Reaver Titan warp missile", {arc: "Front", profiles: [
+        {minRange: 8, maxRange: 75, dice: "SP", hit: 2, ap: -3, traits: ["Engine Killer (3)", "Limited (1)", "Warp"]},
+    ]}],
+    ["Reaver volcano cannon", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 60, dice: 1, hit: 2, ap: -4, traits: ["Engine Killer (3)"]},
+    ]}],
+    ["Revelator missile launcher", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 40, dice: 2, hit: 4, ap: -2, traits: ["Blast (5\")"]},
+    ]}],
+    ["Sarcophagus Mounted weapons", {arc: "All", profiles: [
+        {minRange: 0, maxRange: 8, dice: 1, hit: 6, ap: 0, traits: ["Light", "Point Defence"]},
+    ]}],
+    ["Sinistramanus Tenebrae", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 40, dice: 3, hit: 4, ap: -4, traits: ["Heavy Beam", "Psi"]},
+    ]}],
+    ["Reaver melta cannon", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 14, dice: 2, hit: 4, ap: -3, traits: ["Anti-tank", "Demolisher"]},
+        {minRange: 0, maxRange: 8, dice: 2, hit: 3, ap: -4, traits: ["Anti-tank", "Demolisher", "Engine Killer (4)"]},
+    ]}],
+    ["Siege melta array", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 6, dice: 1, hit: 3, ap: -4, traits: ["Anti-tank", "Demolisher", "Engine Killer (2)"]},
+    ]}],
 ]);
 
 const derivedCache = new Map<WeaponType, WeaponStats>();
