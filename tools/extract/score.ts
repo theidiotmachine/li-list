@@ -26,13 +26,11 @@ const knownUnitTraits = unionStrings("game/types.ts", "UnitTrait");
 type Profile = { minRange?: number; maxRange?: number; dice?: number | string; hit?: number; ap?: number; structureAp?: number; traits: string[] };
 type Weapon = { name: string; arc: string; profiles: Profile[] };
 
-// Data side. Assault is folded into the data as two range bands; the book prints one row.
+// Data side.
 const dataWeapons = new Map<string, Weapon>();
 for (const n of allWeaponNames()) {
     const raw = getRawWeaponStats(n)!;
-    let profiles: Profile[] = raw.profiles.map((p) => ({ ...p, traits: [...p.traits] }));
-    if (profiles.length == 2 && profiles.every((p) => p.traits.includes("Assault")) && profiles[0].maxRange != profiles[1].maxRange)
-        profiles = [{ ...profiles.reduce((a, b) => ((a.maxRange ?? 0) >= (b.maxRange ?? 0) ? a : b)), minRange: 0 }];
+    const profiles: Profile[] = raw.profiles.map((p) => ({ ...p, traits: [...p.traits] }));
     dataWeapons.set(norm(n), { name: n, arc: raw.arc, profiles });
 }
 

@@ -50,6 +50,20 @@ export function ionShieldModifier(apVsVehicle: number): number {
 // Weapons with these traits never interact with void shields.
 const bypassesVoidShields: WeaponTrait[] = ["Bypass", "Burrowing", "Impale"];
 
+/**
+ * Assault: doubles the dice if the target is within half the weapon's range. The book prints one row;
+ * the game needs two range bands, so a profile with Assault is split at half its maximum range.
+ */
+export function deriveWeaponProfiles(raw: RawWeaponProfile): WeaponStatsAtRange[] {
+    if (!has(raw.traits, "Assault") || raw.maxRange === undefined || typeof raw.dice !== "number")
+        return [deriveWeaponStats(raw)];
+    const half = raw.maxRange / 2;
+    return [
+        deriveWeaponStats({ ...raw, maxRange: half, dice: raw.dice * 2 }),
+        deriveWeaponStats({ ...raw, minRange: half }),
+    ];
+}
+
 export function deriveWeaponStats(raw: RawWeaponProfile): WeaponStatsAtRange {
     const { traits, ap } = raw;
     const out: WeaponStatsAtRange = {

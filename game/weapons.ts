@@ -1,4 +1,4 @@
-import { RawWeaponStats, deriveWeaponStats } from "./weaponRules.ts";
+import { RawWeaponStats, deriveWeaponProfiles } from "./weaponRules.ts";
 import { WeaponStats, WeaponType } from "./weaponTypes.ts";
 
 /*
@@ -84,8 +84,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {dice: 6, hit: 3, ap: -4, traits: ["Bombing Run", "Bunker Buster", "Limited (1)"]},
     ]}],
     ["Combi bolters", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Accurate", "Assault", "Light"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Accurate", "Assault", "Light"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Accurate", "Assault", "Light"]},
     ]}],
     ["Conversion beamers", {arc: "All", profiles: [
         {minRange: 4, maxRange: 22, dice: 1, hit: 4, ap: -2, traits: []},
@@ -255,12 +254,10 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 25, dice: 1, hit: 4, ap: -1, traits: ["Skyfire", "Tracking"]},
     ]}],
     ["In-built bolters", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light"]},
     ]}],
     ["In-built twin-linked bolter", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
     ]}],
     ["In-built twin-linked heavy bolters", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 12, dice: 2, hit: 5, ap: 0, traits: ["Light", "Point Defence"]},
@@ -323,8 +320,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 15, dice: 2, hit: 4, ap: -2, traits: ["Anti-tank"]},
     ]}],
     ["Legion bolters", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light"]},
     ]}],
     ["Leman Russ battlecannon", {arc: "All", profiles: [
         {minRange: 0, maxRange: 25, dice: 1, hit: 4, ap: -1, traits: []},
@@ -378,8 +374,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 12, dice: 3, hit: 6, ap: 0, traits: ["Light AT", "Point Defence", "Skyfire"]},
     ]}],
     ["Maxima bolters", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 4, hit: 5, ap: 0, traits: ["Assault", "Light"]},
-        {minRange: 4, maxRange: 8, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light"]},
+        {minRange: 0, maxRange: 8, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light"]},
     ]}],
     ["Missile launchers", {arc: "All", profiles: [
         {minRange: 0, maxRange: 20, dice: 2, hit: 5, ap: 0, traits: ["Ignores Cover", "Light"]},
@@ -464,12 +459,10 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 14, dice: 2, hit: 6, ap: 0, traits: ["Light", "Point Defence"]},
     ]}],
     ["Pintle Mounted twin bolter", {arc: "Front", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
     ]}],
     ["Pintle Mounted twin-linked bolter", {arc: "Front", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
     ]}],
     ["Plasma blastgun", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 20, dice: 3, hit: 3, ap: -3, traits: []},
@@ -481,8 +474,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 12, dice: 1, hit: 4, ap: -1, traits: ["Light AT"]},
     ]}],
     ["Plasma guns", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 4, ap: -1, traits: ["Assault", "Light AT"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 4, ap: -1, traits: ["Assault", "Light AT"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 4, ap: -1, traits: ["Assault", "Light AT"]},
     ]}],
     ["Plasma mortar", {arc: "All", profiles: [
         {minRange: 0, maxRange: 18, dice: 1, hit: 3, ap: -3, traits: ["Demolisher", "Ignores Cover"]},
@@ -624,8 +616,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 22, dice: 1, hit: 4, ap: -1, traits: ["Accurate", "Anti-tank"]},
     ]}],
     ["Stalker maxima bolters", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 6, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
-        {minRange: 4, maxRange: 8, dice: 3, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
+        {minRange: 0, maxRange: 8, dice: 3, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
     ]}],
     ["Storm Eagle heavy bolter", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 12, dice: 3, hit: 5, ap: 0, traits: ["Light", "Point Defence", "Skyfire"]},
@@ -670,8 +661,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 35, dice: 1, hit: 2, ap: -2, traits: ["Skyfire"]},
     ]}],
     ["Termite twin-linked bolters", {arc: "Front", profiles: [
-        {minRange: 0, maxRange: 4, dice: 4, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
-        {minRange: 4, maxRange: 8, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
+        {minRange: 0, maxRange: 8, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
     ]}],
     ["Thermal cannon", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 6, dice: 1, hit: 3, ap: -4, traits: ["Anti-tank", "Demolisher", "Engine Killer (1)"]},
@@ -690,8 +680,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {structureAp: -2, traits: ["Rend", "Wrecker (1)"]},
     ]}],
     ["Turret Mounted twin bolter", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
     ]}],
     ["Turbo-laser destructor", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 40, dice: 2, hit: 4, ap: -3, traits: ["Accurate"]},
@@ -703,8 +692,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 16, dice: 3, hit: 5, ap: -1, traits: ["Tracking"]},
     ]}],
     ["Twin-linked bolters", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 5, ap: 0, traits: ["Assault", "Light", "Point Defence"]},
     ]}],
     ["Twin-linked lascannon", {arc: "All", profiles: [
         {minRange: 0, maxRange: 22, dice: 1, hit: 4, ap: -1, traits: ["Accurate", "Anti-tank"]},
@@ -722,8 +710,7 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
         {minRange: 0, maxRange: 8, dice: 1, hit: 4, ap: -2, traits: ["Power Capacitor"]},
     ]}],
     ["Twin plasma guns", {arc: "All", profiles: [
-        {minRange: 0, maxRange: 4, dice: 2, hit: 4, ap: -1, traits: ["Assault", "Light AT"]},
-        {minRange: 4, maxRange: 8, dice: 1, hit: 4, ap: -1, traits: ["Assault", "Light AT"]},
+        {minRange: 0, maxRange: 8, dice: 1, hit: 4, ap: -1, traits: ["Assault", "Light AT"]},
     ]}],
     ["Twin punisher cannon", {arc: "All", profiles: [
         {minRange: 0, maxRange: 12, dice: 4, hit: 4, ap: -1, traits: ["Accurate", "Light AT", "Rapid Fire", "Skyfire"]},
@@ -866,7 +853,7 @@ export function getWeaponStats(weaponType: WeaponType): WeaponStats | undefined 
     if (derived === undefined) {
         const raw = rawWeapons.get(weaponType);
         if (raw === undefined) return undefined;
-        derived = { arc: raw.arc, weaponStatsAtRange: raw.profiles.map(deriveWeaponStats) };
+        derived = { arc: raw.arc, weaponStatsAtRange: raw.profiles.flatMap(deriveWeaponProfiles) };
         derivedCache.set(weaponType, derived);
     }
     return derived;
