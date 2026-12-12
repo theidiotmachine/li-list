@@ -8,7 +8,10 @@ import {
 } from "../game/mathHammer.ts";
 import { ModelName, SaveArc } from "../game/types.ts";
 import { WeaponType } from "../game/weaponTypes.ts";
-import { HammerScenarioIsland } from "../islands/HammerScenarioIsland.tsx";
+import { HammerScenarioIsland as HammerScenarioIslandComponent } from "../islands/HammerScenarioIsland.tsx";
+import { island } from "../lib/island.tsx";
+
+const HammerScenarioIsland = island("HammerScenarioIsland", HammerScenarioIslandComponent);
 
 type HammerResultTableProps = {
   resultTable: ShootResultOutcome[];

@@ -1571,7 +1571,6 @@ const statsForModelType = new Map<LegionModelName, RawStats>([
             {loadout: "Twin punisher cannon", weaponTypes: ["Twin punisher cannon"]},
             {loadout: "Orias heavy frag missiles", weaponTypes: ["Orias heavy frag missiles"]},
         ]}],
-        tacticalStrength: 0,
         unitTraits: []
     }],
     ["Ascalon", {
