@@ -123,7 +123,6 @@ export const AllLegionModelNames = [
     "Legion Sicaran",
     "Legion Tarantula",
     "Legion Terminators",
-    "Legion Termite",
     "Leviathan Dreadnought",
     "Mastodon",
     "Missile Launcher Legionaries", //renamed from "Missile Launcher Heavy Support Legionaries" because come on

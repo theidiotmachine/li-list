@@ -814,7 +814,7 @@ const detachmentConfigurationForDetachmentName: Map<DetachmentName, DetachmentCo
         {modelName: "Drop Pod", dedicatedTransport: true, formationNames: ["Legion Drop Pod Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
             {num: 1, points: 10}
         ]},
-        {modelName: "Legion Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
+        {modelName: "Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
             {num: 1, points: 14}
         ]},
         {modelName: "Land Raider", dedicatedTransport: true, formationNames: ["Legion Stonebreaker Siege Force"], modelLoadoutSlots: [
@@ -858,7 +858,7 @@ const detachmentConfigurationForDetachmentName: Map<DetachmentName, DetachmentCo
             {modelName: "Drop Pod", dedicatedTransport: true, formationNames: ["Legion Drop Pod Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
                 {num: 2, points: 10*2}, {num: 3, points: 10*3}, {num: 4, points: 10*4}, {num: 5, points: 10*5}, {num: 6, points: 10*6}
             ]},
-            {modelName: "Legion Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
+            {modelName: "Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
                 {num: 2, points: 14*2}, {num: 3, points: 14*3}, {num: 4, points: 14*4}, {num: 5, points: 14*5}, {num: 6, points: 14*6}
             ]},
             {modelName: "Land Raider", dedicatedTransport: true, formationNames: ["Legion Stonebreaker Siege Force"], modelLoadoutSlots: [
@@ -890,7 +890,7 @@ const detachmentConfigurationForDetachmentName: Map<DetachmentName, DetachmentCo
         {modelName: "Drop Pod", dedicatedTransport: true, formationNames: ["Legion Drop Pod Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
             {num: 2, points: 10*2}, {num: 3, points: 10*3}, {num: 4, points: 10*4}
         ]},
-        {modelName: "Legion Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
+        {modelName: "Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
             {num: 2, points: 14*2}, {num: 3, points: 14*3}, {num: 4, points: 14*4}
         ]},
         {modelName: "Land Raider", dedicatedTransport: true, formationNames: ["Harrow Group Arcadus"], modelLoadoutSlots: [
@@ -921,7 +921,7 @@ const detachmentConfigurationForDetachmentName: Map<DetachmentName, DetachmentCo
         {modelName: "Drop Pod", dedicatedTransport: true, formationNames: ["Legion Drop Pod Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
             {num: 2, points: 10*2}, {num: 3, points: 10*3}, {num: 4, points: 10*4}
         ]},
-        {modelName: "Legion Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
+        {modelName: "Termite", dedicatedTransport: true, formationNames: ["Legion Subterranean Assault"], modelLoadoutSlots: [], possibleModelGroupQuantities: [
             {num: 2, points: 14*2}, {num: 3, points: 14*3}, {num: 4, points: 14*4}
         ]}
     ]}],
