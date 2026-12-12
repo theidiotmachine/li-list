@@ -189,7 +189,10 @@ function writeFormation(formation: Formation, damageBoxes: boolean, pageData: Pa
     const shape = getShapeForFormationName(formation.armyListName, formation.formationName);
 
     for(const [detachmentIndex, detachment] of formation.detachments.entries()) {
-        const slotName = (shape.slotRequirements[detachmentIndex].displayName ?? detachment.slot)
+        let slotName: string = detachment.slot;
+        if(shape.formationType == "Normal" && detachmentIndex < shape.slotRequirements.length) {
+            slotName = (shape.slotRequirements[detachmentIndex].displayName ?? detachment.slot)
+        }
         writeDetachment(formation, detachment, slotName, damageBoxes, pageData);
     }
 

@@ -69,15 +69,16 @@ function getAllStats(army: Army): AllStats {
                 if(modelGroup.number == 0)
                     continue;
                 const modelName = modelGroup.modelName;
-                if (!namedStatsMap.has(modelName)) {
-                    const stats = getStatsForModelName(modelName);
+                let stats = namedStatsMap.get(modelName);
+                if (stats == undefined) {
+                    stats = getStatsForModelName(modelName);
                     if(stats == undefined) {
                         modelsMissingStatsSet.add(modelName);
                         continue;
-                    }   
+                    }
                     namedStatsMap.set(modelName, stats);
 
-                    //first, required weapons
+                    //first, required weapons (only needed once per model)
                     stats.modelLoadoutSlots.forEach((slot) => {
                         if (slot.name == "") {
                             if(slot.possibleModelLoadouts[0].weaponTypes != undefined)
@@ -86,21 +87,21 @@ function getAllStats(army: Army): AllStats {
                                 recordWeaponStats(modelName, slot.possibleModelLoadouts[0].loadout as WeaponType);
                         }
                     });
+                }
 
-                    //now find all the user-chosen weapons
-                    for (const mlg of modelGroup.modelLoadoutGroups) {
-                        for (const mls of mlg.modelLoadoutSlots) {
-                            const statsmlss = stats.modelLoadoutSlots.find((s) => s.name == mls.name);
-                            const statsmls = statsmlss?.possibleModelLoadouts.find((s)=>s.loadout == mls.modelLoadout.loadout);
-                            if(statsmls == undefined) {
-                                modelsMissingStatsSet.add(modelName);
-                                continue;
-                            }
-                            if(statsmls.weaponTypes != undefined)
-                                statsmls.weaponTypes.forEach((wt) => recordWeaponStats(modelName, wt));
-                            else
-                                recordWeaponStats(modelName, statsmls.loadout as WeaponType);
+                //now find all the user-chosen weapons, for every group of this model
+                for (const mlg of modelGroup.modelLoadoutGroups) {
+                    for (const mls of mlg.modelLoadoutSlots) {
+                        const statsmlss = stats.modelLoadoutSlots.find((s) => s.name == mls.name);
+                        const statsmls = statsmlss?.possibleModelLoadouts.find((s)=>s.loadout == mls.modelLoadout.loadout);
+                        if(statsmls == undefined) {
+                            modelsMissingStatsSet.add(modelName);
+                            continue;
                         }
+                        if(statsmls.weaponTypes != undefined)
+                            statsmls.weaponTypes.forEach((wt) => recordWeaponStats(modelName, wt));
+                        else
+                            recordWeaponStats(modelName, statsmls.loadout as WeaponType);
                     }
                 }
             }
