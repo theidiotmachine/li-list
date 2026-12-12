@@ -1,4 +1,4 @@
-import { PageProps } from "$fresh/server.ts";
+import { PageProps } from "../lib/pageProps.ts";
 import { Header } from "../components/Header.tsx";
 import { getStatsForModelName } from "../game/lists.ts";
 import {
@@ -44,7 +44,7 @@ type HammerAimTableProps = {
 export default function Hammer(props: PageProps) {
   const shooterModelType = props.url.searchParams.get("shooter") ??
     "Tactical Legionaries";
-  const shooterStats = getStatsForModelName(shooterModelType);
+  const shooterStats = getStatsForModelName(shooterModelType as ModelName);
   if (shooterStats == undefined) {
     return <div>Missing shooter stats</div>;
   }
@@ -101,7 +101,7 @@ export default function Hammer(props: PageProps) {
   }
 
   const shootResults = shoot(
-    shooterModelType,
+    shooterModelType as ModelName,
     additionalShooterWeapons,
     targetModelType,
     targetArc,

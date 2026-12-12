@@ -1,7 +1,7 @@
 import { useContext } from "preact/hooks";
 import { AppState } from "../islands/App.tsx";
 import { LoadingState } from "../state/appState.ts";
-import { IS_BROWSER } from "$fresh/runtime.ts";
+import { IS_BROWSER } from "../lib/runtime.ts";
 import { DelButton } from "./DelButton.tsx";
 import LoginLink from "./LoginLink.tsx";
 import SignupLink from "./SignupLink.tsx";

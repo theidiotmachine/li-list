@@ -36,7 +36,7 @@ export function createHammerScenarioState(urlString: string): HammerScenarioStat
     const shooterString = url?.searchParams.get("shooter") ?? "Tactical Legionaries";
     const targetString = url?.searchParams.get("target") ?? "Tactical Legionaries";
 
-    const stats = getStatsForModelName(shooterString);
+    const stats = getStatsForModelName(shooterString as ModelName);
     const loadoutStrings = url?.searchParams.getAll("loadout") ?? [];
     const loadoutsFromUrl = loadoutStrings.map((s)=>{
         const bits = s.split(":");
@@ -69,13 +69,13 @@ export function createHammerScenarioState(urlString: string): HammerScenarioStat
         changed.value = true;
     }
 
-    const shooter = signal<ModelName>(shooterString);
+    const shooter = signal<ModelName>(shooterString as ModelName);
     const changeShooter = (newModelType: ModelName) => {
         shooter.value = newModelType;
         changed.value = true;
     }
 
-    const target = signal<ModelName>(targetString);
+    const target = signal<ModelName>(targetString as ModelName);
     const changeTarget = (newModelType: ModelName) => {
         target.value = newModelType;
         changed.value = true;

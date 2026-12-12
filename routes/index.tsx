@@ -1,24 +1,12 @@
-import { PageProps, Handlers } from "$fresh/server.ts";
+import { PageProps } from "../lib/pageProps.ts";
+import { island } from "../lib/island.tsx";
+import AppComponent from "../islands/App.tsx";
 
-import App from "../islands/App.tsx";
+const App = island("App", AppComponent);
 
 interface Data {
   isLoggedIn: boolean;
   username: string;
-}
-
-export const handler: Handlers = {
-    GET(_req, ctx) {
-        const data = {
-            isLoggedIn: false,
-            username: ""
-        };
-        if(ctx.state.username && typeof ctx.state.username === "string") {
-            data.isLoggedIn = true;  
-            data.username = ctx.state.username;
-        }
-        return ctx.render!(data);
-    }
 }
 
 export default function Home(props: PageProps<Data>) {
@@ -27,4 +15,3 @@ export default function Home(props: PageProps<Data>) {
   
   return <App localuuid={localuuid} clouduuid={clouduuid} isLoggedIn={props.data.isLoggedIn} username={props.data.username}/>;
 }
-

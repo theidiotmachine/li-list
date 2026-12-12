@@ -1,12 +1,10 @@
-import { PageProps } from "$fresh/server.ts";
+import { PageProps } from "../lib/pageProps.ts";
 import QRCode from 'qrcode'
+import { encodeBase64 } from "../lib/base64.ts";
 
 
 export default async function QR(props: PageProps) {
-    const urlIn = URL.parse(props.url);
-    if(urlIn == null) {
-        return <div>No QR code</div>
-    }
+    const urlIn = props.url;
 
     const clouduuid = urlIn.searchParams.get("clouduuid") ?? "";
     if(clouduuid == "") {
@@ -16,7 +14,9 @@ export default async function QR(props: PageProps) {
     let urlOut = "";
     urlOut = urlIn.origin + '/?clouduuid=' + clouduuid;
 
-    const dataURL = await QRCode.toDataURL(urlOut);
+    // SVG output is pure JS, so it works in the Worker (the PNG path needs canvas or node)
+    const svg = await QRCode.toString(urlOut, { type: "svg" });
+    const dataURL = "data:image/svg+xml;base64," + encodeBase64(new TextEncoder().encode(svg));
     return <div class="flex flex-row justify-center mt-8">
         <img src={dataURL}/>
     </div>

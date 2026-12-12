@@ -1,0 +1,34 @@
+{
+  "name": "li-list",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "esbuild client/main.tsx --bundle --minify --format=esm --jsx=automatic --jsx-import-source=preact --outfile=public/build/client.js",
+    "build:css": "tailwindcss -i client/styles.css -o public/build/styles.css --minify",
+    "build": "npm run build:client && npm run build:css",
+    "dev": "npm run build && concurrently -k \"npm:watch:client\" \"npm:watch:css\" \"wrangler dev\"",
+    "watch:client": "npm run build:client -- --sourcemap --minify=false --watch",
+    "watch:css": "npm run build:css -- --watch",
+    "check": "tsc --noEmit",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@preact/signals": "^2.12.0",
+    "dexie": "^4.4.7",
+    "hono": "^5.0.2",
+    "jose": "^6.3.1",
+    "pdf-lib": "^1.17.1",
+    "preact": "^10.29.8",
+    "preact-render-to-string": "^6.8.4",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@types/qrcode": "^1.5.6",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^3.4.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.173.1"
+  }
+}

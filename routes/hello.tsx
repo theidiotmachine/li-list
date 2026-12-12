@@ -1,22 +1,9 @@
-import type { Handlers, PageProps } from "$fresh/server.ts";
-import { getCookies } from "$std/http/cookie.ts";
-import { verifyJWT } from "../server/jwt.ts";
+import type { PageProps } from "../lib/pageProps.ts";
 
 interface Data {
   isAllowed: boolean;
   username: string;
 }
-
-export const handler: Handlers = {
-  async GET(req, ctx) {
-    const cookies = getCookies(req.headers);
-    const payload = await verifyJWT(cookies.auth);
-    if(payload == undefined)
-      return ctx.render!({ isAllowed: false });
-    else
-      return ctx.render!({ isAllowed: true, username: payload.username });
-  },
-};
 
 export default function Hello({ data }: PageProps<Data>) {
   return (

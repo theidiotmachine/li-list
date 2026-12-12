@@ -1,7 +1,7 @@
 import { useContext } from "preact/hooks";
 import { AppState } from "../islands/App.tsx";
-import { encodeArmyJsonGzipBase64 } from "../storage/storageClient.ts";
-import { IS_BROWSER } from "$fresh/runtime.ts";
+import { encodeArmyJsonGzipBase64 } from "../lib/base64.ts";
+import { IS_BROWSER } from "../lib/runtime.ts";
 import { ArmyLoadSource } from "../state/appState.ts";
 
 export type ToolBarProps = {

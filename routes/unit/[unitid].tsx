@@ -1,4 +1,4 @@
-import { PageProps } from "$fresh/server.ts";
+import { PageProps } from "../../lib/pageProps.ts";
 import {
   ModelName,
 } from "../../game/types.ts";

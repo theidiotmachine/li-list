@@ -1,8 +1,8 @@
-import { useContext } from "preact/hooks/";
+import { useContext } from "preact/hooks";
 import { getDetachmentConfigurationForDetachmentName } from "../game/lists.ts";
 import { ArmyListName, DetachmentName, ModelName } from "../game/types.ts";
 import { AppState } from "../islands/App.tsx";
-import { parseNumber } from "$std/semver/_shared.ts";
+import { parseNumber } from "../lib/parseNumber.ts";
 import { Select, SelectOption } from "./Select.tsx";
 
 interface NumModelLoadoutSelectProps {
