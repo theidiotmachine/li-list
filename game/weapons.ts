@@ -815,3 +815,8 @@ export function getWeaponStats(weaponType: WeaponType): WeaponStats | undefined 
 export function allWeaponNames(): WeaponType[] {
     return [...rawWeapons.keys()];
 }
+
+/** The weapon as printed in the rulebook, before any stats are derived from it. */
+export function getRawWeaponStats(weaponType: WeaponType): RawWeaponStats | undefined {
+    return rawWeapons.get(weaponType);
+}

@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "isolatedModules": true
   },
-  "include": ["client", "components", "game", "islands", "lib", "routes", "server", "state", "storage", "worker", "worker-configuration.d.ts"]
+  "include": ["client", "tools", "components", "game", "islands", "lib", "routes", "server", "state", "storage", "worker", "worker-configuration.d.ts"]
 }

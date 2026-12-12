@@ -40,3 +40,20 @@ declared in `wrangler.jsonc`.
 Alternatively connect the GitHub repo in the Cloudflare dashboard (Workers & Pages → Create → Import a
 repository) with build command `npm run build` and deploy command `npx wrangler deploy`, and every push to
 `main` deploys.
+
+## Extracting stats from photographs
+
+`tools/extract` reads photographs of the printed books with a local vision model served by
+[Lemonade](https://lemonade-server.ai) (OpenAI-compatible, default `http://127.0.0.1:13305/v1`).
+The model only transcribes table cells verbatim; `parse.mjs` turns them into numbers and traits.
+Keep the photos outside the repo.
+
+```sh
+node tools/extract/run.mjs --model Qwen4-35B-A3B-GGUF --out /tmp/results page1.HEIC page2.HEIC
+npm run extract:score -- /tmp/results            # check a reading against the data already in the repo
+node tools/extract/compare.mjs /tmp/results ModelA ModelB   # where two models disagree
+npm run extract:emit -- /tmp/results ModelA ModelB          # new weapons as TypeScript, agreed vs REVIEW
+```
+
+Run two models and only trust what they agree on. Dedicated OCR models (GLM-OCR, PaddleOCR-VL) run
+under llama.cpp and read single tables well, but GLM-OCR stops after the first table on a page.
