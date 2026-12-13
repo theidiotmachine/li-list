@@ -46,8 +46,9 @@ repository) with build command `npm run build` and deploy command `npx wrangler 
 `tools/extract` reads photographs of the printed books with a local vision model served by
 [Lemonade](https://lemonade-server.ai) (OpenAI-compatible, default `http://127.0.0.1:13305/v1`).
 The model only transcribes table cells verbatim; `parse.mjs` turns them into numbers and traits.
-Keep the photos outside the repo. Name each one `<book>-p<page>`, e.g. `rulebook-p112.HEIC`, so a result
-file (named after its photo) says where in the book it came from.
+Keep the photos outside the repo. Name each one `<book>-p<page>`, e.g. `rbv1-p52.HEIC`, so a result
+file (named after its photo) says where in the book it came from. Books so far: `rbv1` is the Rule Book v1,
+`liber` is the Liber Strategia (a v1.5 rulebook).
 
 ```sh
 node tools/extract/run.mjs --model Qwen4-35B-A3B-GGUF --out /tmp/results page1.HEIC page2.HEIC
