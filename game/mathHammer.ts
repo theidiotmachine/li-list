@@ -215,7 +215,8 @@ function saveThrow(wsar: WeaponStatsAtRange, targetStats: Stats, targetArc: Save
     if(ionSave != undefined) {
         const ionShieldModifier = wsar.ionShield;
         if(ionShieldModifier != undefined) {
-            const finalIonSave = ionSave.save - ionShieldModifier?.modifier;
+            // An Ion Shield is never reduced below 6+ by AP, so a good AP still leaves it a 6+ save.
+            const finalIonSave = Math.min(ionSave.save - ionShieldModifier.modifier, Math.max(6, ionSave.save));
             const damageFraction = 1-saveDiceTable[finalIonSave];
             if(damageFraction < out.damageFraction) {
                 out.damageFraction = damageFraction;

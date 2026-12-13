@@ -741,7 +741,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 6, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 7, morale: 2, wounds: 4, voidShields: 0,
         modelLoadoutSlots: [],//TODO
@@ -751,7 +750,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 6, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 7, morale: 2, wounds: 4, voidShields: 0,
         modelLoadoutSlots: [
@@ -773,7 +771,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 9, saves: [
             {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -787,7 +784,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 9, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -801,7 +797,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 9, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -815,7 +810,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 8, saves: [
             {saveType: "Armour", save: 3, arc: "Front"},
             {saveType: "Ion Shield", save: 4, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -837,7 +831,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 8, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -859,7 +852,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 8, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -881,7 +873,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 9, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 2, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 11, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -895,7 +886,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 8, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -909,7 +899,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 8, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -931,7 +920,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 8, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
@@ -945,7 +933,6 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         detachmentType: "Knight", scale: 4, move: 8, saves: [
             {saveType: "Armour", save: 2, arc: "Front"},
             {saveType: "Ion Shield", save: 3, arc: "Front"},
-            {saveType: "Invuln", save: 6, arc: "Front"}
         ],
         caf: 8, morale: 2, wounds: 3, voidShields: 0,
         modelLoadoutSlots: [
