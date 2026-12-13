@@ -70,7 +70,7 @@ export function ArmyHeader(props: ArmyHeaderProps) {
         if(props.clouduuid != "")
             storage = "Cloud";
         if(props.localuuid != "")
-            storage = "Stored locally";
+            storage = "Local";
     } 
 
     return <div class={"grid grid-cols-[70%_30%] md:grid-cols-[41%_41%_18%] gap-[0%]" + " " + bgColour}>
