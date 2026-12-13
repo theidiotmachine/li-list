@@ -4,7 +4,8 @@ import type { Env } from "../worker/env.ts";
 import { Army, ModelName, Save, SaveArc, SaveType, Stats } from "../game/types.ts";
 import { loadArmyKV } from "../server/kv.ts";
 import { SaveModifier, WeaponArc, WeaponStats, WeaponStatsAtRange, WeaponType } from "../game/weaponTypes.ts";
-import { getStatsForModelName } from "../game/lists.ts";
+import { getDetachmentConfigurationForDetachmentName, getStatsForModelName } from "../game/lists.ts";
+import { legionNotes } from "../game/legionRules.ts";
 import { getWeaponStats } from "../game/weapons.ts";
 
 
@@ -472,6 +473,57 @@ function writeWeapon(namedWeaponStats: NamedWeaponStats, pageData: PageData) {
     decY(gapSize, pageData);
 }
 
+
+/** Draws text wrapped to the page width, starting a new page when it runs out of room. */
+function writeParagraph(text: string, pageData: PageData, opts: {size?: number; indent?: number; italic?: boolean} = {}) {
+    const size = opts.size ?? bodyFontSize;
+    const font = opts.italic ? pageData.italicFont : pageData.font;
+    const x = xMargin + (opts.indent ?? 0);
+    const maxWidth = pageData.width - xMargin - x;
+    let line = "";
+    const flush = () => {
+        decY(size + 2, pageData);
+        pageData.page.drawText(line, {size, font, x, y: pageData.y});
+        line = "";
+    };
+    for (const word of text.split(/\s+/)) {
+        const candidate = line === "" ? word : line + " " + word;
+        if(line !== "" && font.widthOfTextAtSize(candidate, size) > maxWidth)
+            flush();
+        line = line === "" ? word : line + " " + word;
+    }
+    if(line !== "")
+        flush();
+}
+
+function writeLegionRules(army: Army, pageData: PageData) {
+    const notes = legionNotes(army, {
+        getStats: getStatsForModelName,
+        getDetachmentConfiguration: getDetachmentConfigurationForDetachmentName,
+    });
+    if(notes.length == 0)
+        return;
+    newPage(pageData);
+    decY(h1FontSize, pageData);
+    pageData.page.drawText("Legion rules", {size: h1FontSize, font: pageData.font, x: xMargin, y: pageData.y});
+    decY(lineGapSize, pageData);
+    writeParagraph(
+        "Rules the sheet worked out for this army are under 'Worked out'. Rules it did not work out are marked 'Not calculated' with the reason - apply those yourself.",
+        pageData, {italic: true}
+    );
+    for(const n of notes) {
+        decY(lineGapSize, pageData);
+        decY(h4FontSize, pageData);
+        pageData.page.drawText(n.rule.title == n.legion ? n.legion : `${n.legion}: ${n.rule.title}`, {size: h4FontSize, font: pageData.font, x: xMargin, y: pageData.y});
+        writeParagraph(`Source: ${n.rule.source}${n.rule.reference ? " (" + n.rule.reference + ")" : ""}`, pageData, {italic: true});
+        writeParagraph(n.rule.text, pageData);
+        for(const line of n.applied)
+            writeParagraph("Worked out: " + line, pageData, {indent: 12});
+        if(n.notCalculated)
+            writeParagraph("Not calculated: " + n.notCalculated, pageData, {indent: 12, italic: true});
+    }
+}
+
 async function createPdf(army: Army) {
     const pdfDoc = await PDFDocument.create();
 
@@ -504,6 +556,8 @@ async function createPdf(army: Army) {
         writeUnitHeaders(saveHeaders, ns.stats, pageData);
         writeUnit(ns, allStats, saveHeaders, pageData)
     }
+
+    writeLegionRules(army, pageData);
 
     newPage(pageData);
 
