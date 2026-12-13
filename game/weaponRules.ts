@@ -48,7 +48,7 @@ export function ionShieldModifier(apVsVehicle: number): number {
 }
 
 // Weapons with these traits never interact with void shields.
-const bypassesVoidShields: WeaponTrait[] = ["Bypass", "Burrowing", "Impale"];
+const bypassesVoidShields: WeaponTrait[] = ["Bypass", "Burrowing", "Impale", "Psi", "Warp"];
 
 /**
  * Assault: doubles the dice if the target is within half the weapon's range. The book prints one row;
@@ -101,10 +101,10 @@ export function deriveWeaponStats(raw: RawWeaponProfile): WeaponStatsAtRange {
         }
     }
 
-    // Structures: only Demolisher, Bunker Buster and Wrecker weapons can damage them. Bunker Buster
+    // Structures: only Demolisher, Heavy Barrage, Heavy Beam, Bunker Buster and Wrecker weapons can damage them. Bunker Buster
     // doubles the AP; Wrecker (X) weapons inflict X wounds on a failed save.
     const wrecker = wreckerWounds(traits);
-    const canHitStructures = has(traits, "Demolisher") || has(traits, "Bunker Buster") || wrecker !== undefined;
+    const canHitStructures = has(traits, "Demolisher") || has(traits, "Heavy Barrage") || has(traits, "Heavy Beam") || has(traits, "Bunker Buster") || wrecker !== undefined;
     if (canHitStructures) {
         const structureAp = raw.structureAp ?? (ap === undefined ? undefined : has(traits, "Bunker Buster") ? ap * 2 : ap);
         if (structureAp !== undefined) out.structure = { modifier: structureAp, wounds: wrecker ?? 1 };

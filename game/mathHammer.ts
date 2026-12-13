@@ -84,7 +84,7 @@ function aimWeapon(wsar: WeaponStatsAtRange, targetStats: Stats): AimResult | un
     let hit = wsar.hit;
     if(statsHasTrait(targetStats, "Flyer")) {
         //everyone's favourite FAQ: you can't hit flyers with burrowing rounds
-        if(weaponHasTrait(wsar, "Burrowing") || weaponHasTrait(wsar, "Beam") || weaponHasTrait(wsar, "Bombing Run"))
+        if(weaponHasTrait(wsar, "Burrowing") || weaponHasTrait(wsar, "Beam") || weaponHasTrait(wsar, "Heavy Beam") || weaponHasTrait(wsar, "Bombing Run"))
             return {resultTable: [
                 {fraction: 1, hits: 0}
             ]};
@@ -107,7 +107,7 @@ function aimWeapon(wsar: WeaponStatsAtRange, targetStats: Stats): AimResult | un
             ]}; 
     }
 
-    if(weaponHasTrait(wsar, "Rapid Fire") || (statsHasTrait(targetStats, "Flyer") && weaponHasTrait(wsar, "Tracking"))) {
+    if(weaponHasTrait(wsar, "Rapid Fire")) {
         const hitFraction = hitDiceTable[hit+1];
         const superHitFraction = hitDiceTable[6];
         const missFraction = 1 - (hitFraction + superHitFraction);
@@ -120,7 +120,8 @@ function aimWeapon(wsar: WeaponStatsAtRange, targetStats: Stats): AimResult | un
 
     let hitFraction = hitDiceTable[hit];
     
-    if(weaponHasTrait(wsar, "Accurate")) {
+    //Accurate re-rolls misses; so does Tracking, but only against Flyers. Re-rolls don't stack.
+    if(weaponHasTrait(wsar, "Accurate") || (statsHasTrait(targetStats, "Flyer") && weaponHasTrait(wsar, "Tracking"))) {
         //the miss gets a second bite of the cherry
         const missFraction = 1-hitFraction;
         const reRollHitFraction = missFraction * hitFraction;
@@ -171,8 +172,12 @@ function saveThrow(wsar: WeaponStatsAtRange, targetStats: Stats, targetArc: Save
             return {damageFraction: 0, wounds: 0, saveType: "Armour", notes: ["Can't damage this Structure with this weapon"]};
     }
 
-    const targetSaves = targetStats.saves;
-    if(statsHasTrait(targetStats, "Explorator Adaptation") && (weaponHasTrait(wsar, "Barrage") || weaponHasTraitLike(wsar, "Blast ("))) {
+    // Psi and Warp bypass Invulnerable Saves and Ion Shields (and Void Shields, handled when the weapon is
+    // derived). Warp also bypasses Armour Saves, so every hit is a wound. Jink is not on either list.
+    const bypassesIonAndInvuln = hasWeaponTrait(wsarTraits, "Psi") || hasWeaponTrait(wsarTraits, "Warp");
+    const bypassesArmour = hasWeaponTrait(wsarTraits, "Warp");
+    const targetSaves = [...targetStats.saves];
+    if(statsHasTrait(targetStats, "Explorator Adaptation") && (weaponHasTrait(wsar, "Barrage") || weaponHasTrait(wsar, "Heavy Barrage") || weaponHasTraitLike(wsar, "Blast ("))) {
         targetSaves.push({save: 6, saveType: "Invuln", arc: "All"});
     }
     
@@ -183,7 +188,11 @@ function saveThrow(wsar: WeaponStatsAtRange, targetStats: Stats, targetArc: Save
         notes: [],
     }
     const armourSave = targetSaves.find((s)=>s.saveType == "Armour" && (s.arc == "All" || s.arc == targetArc));
-    if(armourSave != undefined) {
+    if(bypassesArmour) {
+        out.damageFraction = 1;
+        out.wounds = armourSaveModifier.wounds;
+        out.notes.push("Warp bypasses Armour, Ion and Invulnerable saves");
+    } else if(armourSave != undefined) {
         let save = armourSave.save;
         save -= armourSaveModifier.modifier;
         out.damageFraction = 1-saveDiceTable[save];
@@ -202,7 +211,7 @@ function saveThrow(wsar: WeaponStatsAtRange, targetStats: Stats, targetArc: Save
         out.saveType = "Armour";
     }
 
-    const ionSave = targetSaves.find((s)=>s.saveType == "Ion Shield" && (s.arc == "All" || s.arc == targetArc));
+    const ionSave = bypassesIonAndInvuln ? undefined : targetSaves.find((s)=>s.saveType == "Ion Shield" && (s.arc == "All" || s.arc == targetArc));
     if(ionSave != undefined) {
         const ionShieldModifier = wsar.ionShield;
         if(ionShieldModifier != undefined) {
@@ -225,7 +234,7 @@ function saveThrow(wsar: WeaponStatsAtRange, targetStats: Stats, targetArc: Save
         }
     }
 
-    const invulnSave = targetSaves.find((s)=>s.saveType == "Invuln" && (s.arc == "All" || s.arc == targetArc));
+    const invulnSave = bypassesIonAndInvuln ? undefined : targetSaves.find((s)=>s.saveType == "Invuln" && (s.arc == "All" || s.arc == targetArc));
     if(invulnSave != undefined) {
         const damageFraction = 1-saveDiceTable[invulnSave.save];
         if(damageFraction < out.damageFraction) {
@@ -290,6 +299,11 @@ function shootWeapon(nws: NamedWeaponStats, targetStats: Stats, targetArc: SaveA
         };
     }
     
+    // Warp rolls a die per model in the target (not modelled), except against a Knight or Titan, where the
+    // FAQ sets the Dice value to 1.
+    if(targetStats.detachmentType == "Knight" || targetStats.detachmentType == "Titan")
+        eligibleWSARs = eligibleWSARs.map((wsar)=>weaponHasTrait(wsar, "Warp") ? {...wsar, dice: 1} : wsar);
+
     const aimResults = eligibleWSARs.map((wsar)=>{return{aimResult: aimWeapon(wsar, targetStats), wsar}});
     const shootResults: (IntermediateShootResult|undefined)[] = aimResults.map(({aimResult, wsar})=>{
         if(aimResult === undefined)
