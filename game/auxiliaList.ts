@@ -1238,7 +1238,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Auxilia Commander", {
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
@@ -1277,7 +1277,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Auxilia Rapier", {
         detachmentType: "Infantry", scale: 1, move: 4, saves:[
@@ -1389,7 +1389,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Multi-laser", weaponTypes: ["Pintle Mounted multi-laser"]}, 
             ]},
         ], 
-        unitTraits: ["Explorer Adaptation"]
+        unitTraits: ["Explorator Adaptation"]
     }],
     ["Leman Russ Annihilator", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
@@ -1409,7 +1409,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Leman Russ Executioner", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
@@ -1429,7 +1429,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Leman Russ Exterminator", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
@@ -1449,7 +1449,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Leman Russ Demolisher", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
@@ -1469,7 +1469,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Leman Russ Tank", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
@@ -1489,7 +1489,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Leman Russ Vanquisher", {
         detachmentType: "Vehicle", scale: 2, move: 8, saves: [
@@ -1509,7 +1509,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Lightning Fighter", {
         detachmentType: "Vehicle", scale: 2, move: 30, saves: [
@@ -1548,7 +1548,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Malcador Annihilator", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
@@ -1573,7 +1573,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Malcador Tank", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
@@ -1598,7 +1598,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Malcador Vanquisher", {
         detachmentType: "Vehicle", scale: 2, move: 9, saves: [
@@ -1623,7 +1623,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Marauder Bomber", {
         detachmentType: "Vehicle", scale: 2, move: 24, saves: [
@@ -1720,7 +1720,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Stormblade", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 6, saves: [
@@ -1741,7 +1741,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Stormhammer", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 6, saves: [
@@ -1764,7 +1764,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Multi-laser", weaponTypes: ["Pintle Mounted multi-laser"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Stormsword", {
         detachmentType: "Super-heavy vehicle", scale: 3, move: 6, saves: [
@@ -1781,7 +1781,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 ]},
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Tactical Command", {
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
@@ -1831,7 +1831,7 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
                 {loadout: "Heavy stubber", weaponTypes: ["Pintle Mounted heavy stubber"]}, 
             ]},
         ],
-        unitTraits: ["Chain of Command", "Explorer Adaptation"]
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
     ["Veletarii", {
         detachmentType: "Infantry", scale: 1, move: 5, saves: [
@@ -1842,6 +1842,26 @@ const statsForModelType = new Map<AuxiliaModelName, RawStats>([
             {loadout: "", weaponTypes: ["Auxilia laspistols", "Power axes"]}
         ]}],
         unitTraits: ["Steadfast"]
+    }],
+    ["Medusa", {
+        detachmentType: "Vehicle", scale: 2, move: 6, saves: [
+            {saveType: "Armour", save: 3, arc: "Front"}
+        ],
+        caf: 0, morale: 4, wounds: 1,
+        modelLoadoutSlots: [{name: "", possibleModelLoadouts: [
+            {loadout: "", weaponTypes: ["Medusa siege gun"]}
+        ]}],
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
+    }],
+    ["Basilisk", {
+        detachmentType: "Vehicle", scale: 2, move: 6, saves: [
+            {saveType: "Armour", save: 3, arc: "Front"}
+        ],
+        caf: 0, morale: 4, wounds: 1,
+        modelLoadoutSlots: [{name: "", possibleModelLoadouts: [
+            {loadout: "", weaponTypes: ["Earthshaker cannon"]}
+        ]}],
+        unitTraits: ["Chain of Command", "Explorator Adaptation"]
     }],
 ]);
 

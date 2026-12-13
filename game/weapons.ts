@@ -844,6 +844,30 @@ const rawWeapons = new Map<WeaponType, RawWeaponStats>([
     ["Siege melta array", {arc: "Front", profiles: [
         {minRange: 0, maxRange: 6, dice: 1, hit: 3, ap: -4, traits: ["Anti-tank", "Demolisher", "Engine Killer (2)"]},
     ]}],
+    ["Armiger lightning locks", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 12, dice: 2, hit: 5, ap: -2, traits: []},
+    ]}],
+    ["Gyges siege claw", {arc: "Melee", profiles: [
+        {structureAp: -4, traits: ["Rend", "Wrecker (2)"]},
+    ]}],
+    ["Volkite veuglaire", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 14, dice: 2, hit: 4, ap: -1, traits: ["Deflagrate", "Light AT"]},
+    ]}],
+    ["Earthshaker cannon", {arc: "Front", profiles: [
+        {minRange: 8, maxRange: 90, dice: 1, hit: 4, ap: -2, traits: ["Barrage"]},
+    ]}],
+    ["Medusa siege gun", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 12, dice: 1, hit: 4, ap: -3, traits: ["Heavy Barrage"]},
+    ]}],
+    ["Armiger autocannon", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 16, dice: 3, hit: 4, ap: -1, traits: ["Light AT"]},
+    ]}],
+    ["Reaper chain-cleaver", {arc: "Melee", profiles: [
+        {traits: ["Rend"]},
+    ]}],
+    ["Thermal lance", {arc: "Front", profiles: [
+        {minRange: 0, maxRange: 8, dice: 1, hit: 3, ap: -3, traits: ["Demolisher", "Engine Killer (1)"]},
+    ]}],
 ]);
 
 const derivedCache = new Map<WeaponType, WeaponStats>();

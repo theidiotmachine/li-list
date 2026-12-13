@@ -1089,6 +1089,40 @@ const statsForModelType = new Map<StrategicAssetModelName, RawStats>([
         modelLoadoutSlots: [], //TODO
         unitTraits: [],
     }],
+    ["Knight Armiger", {
+        detachmentType: "Knight", scale: 4, move: 8, saves: [
+            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Ion Shield", save: 5, arc: "Front"}
+        ],
+        caf: 6, morale: 2, wounds: 2, voidShields: 0,
+        modelLoadoutSlots: [
+            {name: "", possibleModelLoadouts: [
+                {loadout: "", weaponTypes: ["Thermal lance"]}
+            ]},
+            {name: "Close combat", possibleModelLoadouts: [
+                {loadout: "Reaper chain-cleaver"},
+                {loadout: "Armiger autocannon"},
+            ]},
+        ],
+        unitTraits: ["Nimble"]
+    }],
+    ["Knight Moirax", {
+        detachmentType: "Knight", scale: 4, move: 8, saves: [
+            {saveType: "Armour", save: 3, arc: "Front"},
+            {saveType: "Ion Shield", save: 5, arc: "Front"}
+        ],
+        caf: 6, morale: 2, wounds: 2, voidShields: 0,
+        modelLoadoutSlots: [
+            {name: "", possibleModelLoadouts: [
+                {loadout: "", weaponTypes: ["Gyges siege claw"]}
+            ]},
+            {name: "Close combat", possibleModelLoadouts: [
+                {loadout: "Armiger lightning locks"},
+                {loadout: "Volkite veuglaire"},
+            ]},
+        ],
+        unitTraits: ["Ionic Flare Shield", "Nimble"]
+    }],
 ]);
 
 export function getStatsForStrategicAssetModelType(modelName: StrategicAssetModelName): Stats | undefined {

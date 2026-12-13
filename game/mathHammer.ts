@@ -172,7 +172,7 @@ function saveThrow(wsar: WeaponStatsAtRange, targetStats: Stats, targetArc: Save
     }
 
     const targetSaves = targetStats.saves;
-    if(statsHasTrait(targetStats, "Explorer Adaptation") && (weaponHasTrait(wsar, "Barrage") || weaponHasTraitLike(wsar, "Blast ("))) {
+    if(statsHasTrait(targetStats, "Explorator Adaptation") && (weaponHasTrait(wsar, "Barrage") || weaponHasTraitLike(wsar, "Blast ("))) {
         targetSaves.push({save: 6, saveType: "Invuln", arc: "All"});
     }
     

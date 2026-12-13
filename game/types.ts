@@ -373,7 +373,7 @@ export type UnitTrait =
     "Deep Strike" |
     "Dread Aura (8)" |
     "Drop Pod" |
-    "Explorer Adaptation" |
+    "Explorator Adaptation" |
     "Flyer" |
     "Forward Deployment" |
     "Furious Charge" |

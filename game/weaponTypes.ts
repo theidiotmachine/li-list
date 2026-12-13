@@ -271,7 +271,15 @@ export type WeaponType =
     "Revelator missile launcher" |
     "Sarcophagus Mounted weapons" |
     "Siege melta array" |
-    "Sinistramanus Tenebrae"
+    "Sinistramanus Tenebrae" |
+    "Armiger autocannon" |
+    "Armiger lightning locks" |
+    "Earthshaker cannon" |
+    "Gyges siege claw" |
+    "Medusa siege gun" |
+    "Reaper chain-cleaver" |
+    "Thermal lance" |
+    "Volkite veuglaire"
 ;
 
 export type WeaponTrait = 
